@@ -531,6 +531,26 @@ public:
 	{
 		return m_iNaturalWonderYieldModifier;
 	};
+
+	int getWonderFoodFlat() const {
+		return m_iWonderFoodFlat;
+	}
+	int getWonderProductionFlat() const {
+		return m_iWonderProductionFlat;
+	}
+	int getWonderGoldFlat() const {
+		return m_iWonderGoldFlat;
+	}
+	int getWonderScinceFlat() const {
+		return m_iWonderScinceFlat;
+	}
+	int getWonderCultureFlat() const {
+		return m_iWonderCultureFlat;
+	}
+	int getWonderFaithFlat() const {
+		return m_iWonderFaithFlat;
+	}
+
 	int GetNaturalWonderHappinessModifier() const
 	{
 		return m_iNaturalWonderHappinessModifier;

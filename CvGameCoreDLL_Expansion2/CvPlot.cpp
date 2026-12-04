@@ -29,6 +29,8 @@
 #include "CvDLLUtilDefines.h"
 #include "CvInfosSerializationHelper.h"
 #include "CvBarbarians.h"
+// temp defines for test new spain trait
+#include "_temp_defines.hpp"
 
 #include "CvDllPlot.h"
 #include "CvDllUnit.h"
@@ -7244,8 +7246,9 @@ int CvPlot::calculateImprovementYieldChange(ImprovementTypes eImprovement, Yield
 //	--------------------------------------------------------------------------------
 int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay)
 {
-	CvCity* pCity = 0;
-	CvCity* pWorkingCity = 0;
+	// changed to nullptr before, was NULL 0
+	CvCity* pCity = nullptr;
+	CvCity* pWorkingCity = nullptr;
 	ImprovementTypes eImprovement = NO_IMPROVEMENT;
 	RouteTypes eRoute = NO_ROUTE;
 	PlayerTypes ePlayer = NO_PLAYER;
@@ -7291,6 +7294,30 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay)
 
 	iYield = calculateNatureYield(eYield, ((ePlayer != NO_PLAYER) ? GET_PLAYER(ePlayer).getTeam() : NO_TEAM));
 
+	if (IsNaturalWonder()) {
+		int iAditionalWonderYield = 0;
+
+		switch (eYield) {
+		case YIELD_FOOD:
+			iAditionalWonderYield = GET_PLAYER(ePlayer).GetPlayerTraits()->getWonderFoodFlat();
+		case YIELD_PRODUCTION:
+			iAditionalWonderYield = GET_PLAYER(ePlayer).GetPlayerTraits()->getWonderProductionFlat();
+		case YIELD_GOLD:
+			iAditionalWonderYield = GET_PLAYER(ePlayer).GetPlayerTraits()->getWonderGoldFlat();
+		case YIELD_SCIENCE:
+			iAditionalWonderYield = GET_PLAYER(ePlayer).GetPlayerTraits()->getWonderScinceFlat();
+		case YIELD_CULTURE:
+			iAditionalWonderYield = GET_PLAYER(ePlayer).GetPlayerTraits()->getWonderCultureFlat();
+		case YIELD_FAITH:
+			iAditionalWonderYield = GET_PLAYER(ePlayer).GetPlayerTraits()->getWonderFaithFlat();
+		}
+
+		if (iAditionalWonderYield > 0) {
+			iYield += iAditionalWonderYield;
+		}
+
+	}
+	
 	if(eImprovement != NO_IMPROVEMENT && !IsImprovementPillaged())
 	{
 		int iCultureBoost = calculateImprovementYieldChange(eImprovement, eYield, ePlayer);

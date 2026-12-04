@@ -1333,6 +1333,13 @@ void CvPlayer::initFreeUnits(CvGameInitialItemsOverrides& /*kOverrides*/)
 		{
 			eLoopUnit = (UnitTypes)playerCivilization.getCivilizationUnits(iI);
 
+			if(eLoopUnit != NO_UNIT && getCivilizationType() == (CivilizationTypes)GC.getInfoTypeForString("CIVILIZATION_GREECE", true) && eUnitClass == (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_WARRIOR", true))
+			{
+				const UnitTypes eHoplite = (UnitTypes)GC.getInfoTypeForString("UNIT_GREEK_HOPLITE", true);
+				if(eHoplite != NO_UNIT)
+					eLoopUnit = eHoplite;
+			}
+
 			if(eLoopUnit != NO_UNIT)
 			{
 				iFreeCount = playerCivilization.getCivilizationFreeUnitsClass(iI);
@@ -1609,6 +1616,12 @@ CvPlot* CvPlayer::addFreeUnit(UnitTypes eUnit, UnitAITypes eUnitAI)
 		CvAssert(pNewUnit != NULL);
 		if (pNewUnit == NULL)
 			return NULL;
+
+		// Starting settlers ignore terrain movement costs
+		if(pkUnitInfo->IsFound())
+		{
+			pNewUnit->changeIgnoreTerrainCostCount(1);
+		}
 
 		// Don't stack any units
 		if(pBestPlot->getNumUnits() > 1)
