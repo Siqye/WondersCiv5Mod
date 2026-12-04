@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DEFECTS>
+  <DEFECT>
+    <SFA>
+      <FILEPATH>C:\Users\pkali\Documents\repos\civ5mod\CvGameCoreDLL_Expansion1\</FILEPATH>
+      <FILENAME>CvPromotionClasses.cpp</FILENAME>
+      <LINE>1576</LINE>
+      <COLUMN>41</COLUMN>
+    </SFA>
+    <DEFECTCODE>28251</DEFECTCODE>
+    <DESCRIPTION>Inconsistent annotation for 'GetEntry': this instance has no annotations. See c:\users\pkali\documents\repos\civ5mod\cvgamecoredll_expansion1\cvpromotionclasses.h(343). </DESCRIPTION>
+    <FUNCTION>CvPromotionXMLEntries::GetEntry</FUNCTION>
+    <DECORATED>?GetEntry@CvPromotionXMLEntries@@QAEPAVCvPromotionEntry@@H@Z</DECORATED>
+    <FUNCLINE>1576</FUNCLINE>
+    <PATH></PATH>
+  </DEFECT>
+</DEFECTS>

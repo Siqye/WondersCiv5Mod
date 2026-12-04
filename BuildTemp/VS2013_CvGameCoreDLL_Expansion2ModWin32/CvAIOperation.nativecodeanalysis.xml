@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DEFECTS>
+  <DEFECT>
+    <SFA>
+      <FILEPATH>C:\Users\pkali\Documents\repos\civ5mod\CvGameCoreDLL_Expansion2\</FILEPATH>
+      <FILENAME>CvAIOperation.cpp</FILENAME>
+      <LINE>1112</LINE>
+      <COLUMN>30</COLUMN>
+    </SFA>
+    <DEFECTCODE>6011</DEFECTCODE>
+    <DESCRIPTION>Dereferencing NULL pointer 'thisFormation'. </DESCRIPTION>
+    <FUNCTION>CvAIOperation::BuyFinalUnit</FUNCTION>
+    <DECORATED>?BuyFinalUnit@CvAIOperation@@QAE_NXZ</DECORATED>
+    <FUNCLINE>1103</FUNCLINE>
+    <PROBABILITY>1</PROBABILITY>
+    <RANK>4</RANK>
+    <CATEGORY>
+      <RULECATEGORY>mspft</RULECATEGORY>
+    </CATEGORY>
+    <PATH>
+      <SFA>
+        <FILEPATH>C:\Users\pkali\Documents\repos\civ5mod\CvGameCoreDLL_Expansion2\</FILEPATH>
+        <FILENAME>CvAIOperation.cpp</FILENAME>
+        <LINE>1105</LINE>
+        <COLUMN>9</COLUMN>
+      </SFA>
+      <SFA>
+        <FILEPATH>C:\Users\pkali\Documents\repos\civ5mod\CvGameCoreDLL_Expansion2\</FILEPATH>
+        <FILENAME>CvAIOperation.cpp</FILENAME>
+        <LINE>1107</LINE>
+        <COLUMN>64</COLUMN>
+      </SFA>
+      <SFA>
+        <FILEPATH>C:\Users\pkali\Documents\repos\civ5mod\CvGameCoreDLL_Expansion2\</FILEPATH>
+        <FILENAME>CvAIOperation.cpp</FILENAME>
+        <LINE>1109</LINE>
+        <COLUMN>16</COLUMN>
+      </SFA>
+      <SFA>
+        <FILEPATH>C:\Users\pkali\Documents\repos\civ5mod\CvGameCoreDLL_Expansion2\</FILEPATH>
+        <FILENAME>CvAIOperation.cpp</FILENAME>
+        <LINE>1110</LINE>
+        <COLUMN>12</COLUMN>
+      </SFA>
+      <SFA>
+        <FILEPATH>C:\Users\pkali\Documents\repos\civ5mod\CvGameCoreDLL_Expansion2\</FILEPATH>
+        <FILENAME>CvAIOperation.cpp</FILENAME>
+        <LINE>1111</LINE>
+        <COLUMN>28</COLUMN>
+        <KEYEVENT>
+          <ID>1</ID>
+          <KIND>declaration</KIND>
+          <IMPORTANCE>Essential</IMPORTANCE>
+          <MESSAGE>'thisFormation' may be NULL</MESSAGE>
+        </KEYEVENT>
+      </SFA>
+      <SFA>
+        <FILEPATH>C:\Users\pkali\Documents\repos\civ5mod\CvGameCoreDLL_Expansion2\</FILEPATH>
+        <FILENAME>CvAIOperation.cpp</FILENAME>
+        <LINE>1112</LINE>
+        <COLUMN>30</COLUMN>
+        <KEYEVENT>
+          <ID>2</ID>
+          <KIND>usage</KIND>
+          <IMPORTANCE>Essential</IMPORTANCE>
+          <MESSAGE>'thisFormation' is dereferenced, but may still be NULL</MESSAGE>
+        </KEYEVENT>
+      </SFA>
+    </PATH>
+  </DEFECT>
+</DEFECTS>

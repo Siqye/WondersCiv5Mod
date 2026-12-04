@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DEFECTS>
+  <DEFECT>
+    <SFA>
+      <FILEPATH>C:\Users\pkali\Documents\repos\civ5mod\CvGameCoreDLL_Expansion2\</FILEPATH>
+      <FILENAME>CvCityStrategyAI.cpp</FILENAME>
+      <LINE>3109</LINE>
+      <COLUMN>85</COLUMN>
+    </SFA>
+    <DEFECTCODE>6011</DEFECTCODE>
+    <DESCRIPTION>Dereferencing NULL pointer 'pCity'. See line 3097 for an earlier location where this can occur</DESCRIPTION>
+    <FUNCTION>CityStrategyAIHelpers::IsTestCityStrategy_GoodAirliftCity</FUNCTION>
+    <DECORATED>?IsTestCityStrategy_GoodAirliftCity@CityStrategyAIHelpers@@YA_NPAVCvCity@@@Z</DECORATED>
+    <FUNCLINE>3095</FUNCLINE>
+    <PROBABILITY>1</PROBABILITY>
+    <RANK>4</RANK>
+    <CATEGORY>
+      <RULECATEGORY>mspft</RULECATEGORY>
+    </CATEGORY>
+    <PATH>
+      <SFA>
+        <FILEPATH>C:\Users\pkali\Documents\repos\civ5mod\CvGameCoreDLL_Expansion2\</FILEPATH>
+        <FILENAME>CvCityStrategyAI.cpp</FILENAME>
+        <LINE>3097</LINE>
+        <COLUMN>21</COLUMN>
+      </SFA>
+      <SFA>
+        <FILEPATH>C:\Users\pkali\Documents\repos\civ5mod\CvGameCoreDLL_Expansion2\</FILEPATH>
+        <FILENAME>CvCityStrategyAI.cpp</FILENAME>
+        <LINE>3102</LINE>
+        <COLUMN>11</COLUMN>
+      </SFA>
+      <SFA>
+        <FILEPATH>C:\Users\pkali\Documents\repos\civ5mod\CvGameCoreDLL_Expansion2\</FILEPATH>
+        <FILENAME>CvCityStrategyAI.cpp</FILENAME>
+        <LINE>3103</LINE>
+        <COLUMN>9</COLUMN>
+      </SFA>
+      <SFA>
+        <FILEPATH>C:\Users\pkali\Documents\repos\civ5mod\CvGameCoreDLL_Expansion2\</FILEPATH>
+        <FILENAME>CvCityStrategyAI.cpp</FILENAME>
+        <LINE>3104</LINE>
+        <COLUMN>11</COLUMN>
+        <KEYEVENT>
+          <ID>1</ID>
+          <KIND>branch</KIND>
+          <IMPORTANCE>Full</IMPORTANCE>
+          <MESSAGE>'pCity' may be NULL (Skip this branch)</MESSAGE>
+        </KEYEVENT>
+      </SFA>
+      <SFA>
+        <FILEPATH>C:\Users\pkali\Documents\repos\civ5mod\CvGameCoreDLL_Expansion2\</FILEPATH>
+        <FILENAME>CvCityStrategyAI.cpp</FILENAME>
+        <LINE>3109</LINE>
+        <COLUMN>85</COLUMN>
+        <KEYEVENT>
+          <ID>2</ID>
+          <KIND>usage</KIND>
+          <IMPORTANCE>Essential</IMPORTANCE>
+          <MESSAGE>'pCity' is dereferenced, but may still be NULL</MESSAGE>
+        </KEYEVENT>
+      </SFA>
+    </PATH>
+  </DEFECT>
+</DEFECTS>

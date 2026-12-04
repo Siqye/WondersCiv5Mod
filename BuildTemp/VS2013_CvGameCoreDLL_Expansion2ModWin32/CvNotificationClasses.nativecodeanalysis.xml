@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DEFECTS>
+  <DEFECT>
+    <SFA>
+      <FILEPATH>C:\Users\pkali\Documents\repos\civ5mod\CvGameCoreDLL_Expansion2\</FILEPATH>
+      <FILENAME>CvNotificationClasses.cpp</FILENAME>
+      <LINE>79</LINE>
+      <COLUMN>47</COLUMN>
+    </SFA>
+    <DEFECTCODE>28251</DEFECTCODE>
+    <DESCRIPTION>Inconsistent annotation for 'GetEntry': this instance has no annotations. See c:\users\pkali\documents\repos\civ5mod\cvgamecoredll_expansion2\cvnotificationclasses.h(60). </DESCRIPTION>
+    <FUNCTION>CvNotificationXMLEntries::GetEntry</FUNCTION>
+    <DECORATED>?GetEntry@CvNotificationXMLEntries@@QAEPAVCvNotificationEntry@@H@Z</DECORATED>
+    <FUNCLINE>79</FUNCLINE>
+    <PATH></PATH>
+  </DEFECT>
+  <DEFECT>
+    <SFA>
+      <FILEPATH>C:\Users\pkali\Documents\repos\civ5mod\CvGameCoreDLL_Expansion2\</FILEPATH>
+      <FILENAME>CvNotificationClasses.cpp</FILENAME>
+      <LINE>89</LINE>
+      <COLUMN>47</COLUMN>
+    </SFA>
+    <DEFECTCODE>28251</DEFECTCODE>
+    <DESCRIPTION>Inconsistent annotation for 'GetByID': this instance has no annotations. See c:\users\pkali\documents\repos\civ5mod\cvgamecoredll_expansion2\cvnotificationclasses.h(61). </DESCRIPTION>
+    <FUNCTION>CvNotificationXMLEntries::GetByID</FUNCTION>
+    <DECORATED>?GetByID@CvNotificationXMLEntries@@QAEPAVCvNotificationEntry@@I@Z</DECORATED>
+    <FUNCLINE>89</FUNCLINE>
+    <PATH></PATH>
+  </DEFECT>
+  <DEFECT>
+    <SFA>
+      <FILEPATH>C:\Users\pkali\Documents\repos\civ5mod\CvGameCoreDLL_Expansion2\</FILEPATH>
+      <FILENAME>CvNotificationClasses.cpp</FILENAME>
+      <LINE>98</LINE>
+      <COLUMN>47</COLUMN>
+    </SFA>
+    <DEFECTCODE>28251</DEFECTCODE>
+    <DESCRIPTION>Inconsistent annotation for 'GetByString': this instance has no annotations. See c:\users\pkali\documents\repos\civ5mod\cvgamecoredll_expansion2\cvnotificationclasses.h(62). </DESCRIPTION>
+    <FUNCTION>CvNotificationXMLEntries::GetByString</FUNCTION>
+    <DECORATED>?GetByString@CvNotificationXMLEntries@@QAEPAVCvNotificationEntry@@PBD@Z</DECORATED>
+    <FUNCLINE>98</FUNCLINE>
+    <PATH></PATH>
+  </DEFECT>
+</DEFECTS>

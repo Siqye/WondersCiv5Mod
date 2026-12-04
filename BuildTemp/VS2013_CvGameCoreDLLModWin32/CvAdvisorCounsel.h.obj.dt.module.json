@@ -1,0 +1,15 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "C:\\Users\\pkali\\Documents\\repos\\civ5mod\\BuildTemp\\VS2013_CvGameCoreDLLModWin32\\CvAdvisorCounsel.obj",
+            "outputs": [
+                "C:\\Users\\pkali\\Documents\\repos\\civ5mod\\BuildTemp\\VS2013_CvGameCoreDLLModWin32\\CvAdvisorCounsel.h.obj.dt.module.json",
+                "C:\\Users\\pkali\\Documents\\repos\\civ5mod\\BuildTemp\\VS2013_CvGameCoreDLLModWin32\\CvAdvisorCounsel.h.obj.dt.d.json",
+                "C:\\Users\\pkali\\Documents\\repos\\civ5mod\\\\BuildTemp\\VS2013_CvGameCoreDLLModWin32\\CvGameCoreDLLWin32Mod.pch"
+            ],
+            "requires": []
+        }
+    ]
+}

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DEFECTS>
+  <DEFECT>
+    <SFA>
+      <FILEPATH>C:\Users\pkali\Documents\repos\civ5mod\CvGameCoreDLL_Expansion1\Lua\</FILEPATH>
+      <FILENAME>CvLuaEnums.cpp</FILENAME>
+      <LINE>994</LINE>
+      <COLUMN>17</COLUMN>
+    </SFA>
+    <DEFECTCODE>28251</DEFECTCODE>
+    <DESCRIPTION>Inconsistent annotation for 'RegisterDynamicEnums': this instance has no annotations. See c:\users\pkali\documents\repos\civ5mod\cvgamecoredll_expansion1\lua\cvluaenums.h(35). </DESCRIPTION>
+    <FUNCTION>CvLuaEnums::RegisterDynamicEnums</FUNCTION>
+    <DECORATED>?RegisterDynamicEnums@CvLuaEnums@@KAXPAUlua_State@@PBD111@Z</DECORATED>
+    <FUNCLINE>994</FUNCLINE>
+    <PATH></PATH>
+  </DEFECT>
+</DEFECTS>

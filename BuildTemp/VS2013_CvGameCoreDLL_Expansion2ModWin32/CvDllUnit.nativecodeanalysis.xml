@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DEFECTS>
+  <DEFECT>
+    <SFA>
+      <FILEPATH>C:\Users\pkali\Documents\repos\civ5mod\CvGameCoreDLL_Expansion2\</FILEPATH>
+      <FILENAME>CvDllUnit.cpp</FILENAME>
+      <LINE>15</LINE>
+      <COLUMN>11</COLUMN>
+    </SFA>
+    <DEFECTCODE>28251</DEFECTCODE>
+    <DESCRIPTION>Inconsistent annotation for '{ctor}': this instance has no annotations. See c:\users\pkali\documents\repos\civ5mod\cvgamecoredll_expansion2\cvdllunit.h(14). </DESCRIPTION>
+    <FUNCTION>CvDllUnit::{ctor}</FUNCTION>
+    <DECORATED>??0CvDllUnit@@QAE@PAVCvUnit@@@Z</DECORATED>
+    <FUNCLINE>15</FUNCLINE>
+    <PATH></PATH>
+  </DEFECT>
+  <DEFECT>
+    <SFA>
+      <FILEPATH>C:\Users\pkali\Documents\repos\civ5mod\CvGameCoreDLL_Expansion2\</FILEPATH>
+      <FILENAME>CvDllUnit.cpp</FILENAME>
+      <LINE>207</LINE>
+      <COLUMN>16</COLUMN>
+    </SFA>
+    <DEFECTCODE>28251</DEFECTCODE>
+    <DESCRIPTION>Inconsistent annotation for 'CanSwapWithUnitHere': this instance has no annotations. See c:\users\pkali\documents\repos\civ5mod\cvgamecoredll_expansion2\cvdllunit.h(64). </DESCRIPTION>
+    <FUNCTION>CvDllUnit::CanSwapWithUnitHere</FUNCTION>
+    <DECORATED>?CanSwapWithUnitHere@CvDllUnit@@UBG_NPAVICvPlot1@@@Z</DECORATED>
+    <FUNCLINE>207</FUNCLINE>
+    <PATH></PATH>
+  </DEFECT>
+  <DEFECT>
+    <SFA>
+      <FILEPATH>C:\Users\pkali\Documents\repos\civ5mod\CvGameCoreDLL_Expansion2\</FILEPATH>
+      <FILENAME>CvDllUnit.cpp</FILENAME>
+      <LINE>217</LINE>
+      <COLUMN>16</COLUMN>
+    </SFA>
+    <DEFECTCODE>28251</DEFECTCODE>
+    <DESCRIPTION>Inconsistent annotation for 'CanEmbarkOnto': this instance has no annotations. See c:\users\pkali\documents\repos\civ5mod\cvgamecoredll_expansion2\cvdllunit.h(65). </DESCRIPTION>
+    <FUNCTION>CvDllUnit::CanEmbarkOnto</FUNCTION>
+    <DECORATED>?CanEmbarkOnto@CvDllUnit@@UBG_NPAVICvPlot1@@0_N@Z</DECORATED>
+    <FUNCLINE>217</FUNCLINE>
+    <PATH></PATH>
+  </DEFECT>
+  <DEFECT>
+    <SFA>
+      <FILEPATH>C:\Users\pkali\Documents\repos\civ5mod\CvGameCoreDLL_Expansion2\</FILEPATH>
+      <FILENAME>CvDllUnit.cpp</FILENAME>
+      <LINE>230</LINE>
+      <COLUMN>16</COLUMN>
+    </SFA>
+    <DEFECTCODE>28251</DEFECTCODE>
+    <DESCRIPTION>Inconsistent annotation for 'CanDisembarkOnto': this instance has no annotations. See c:\users\pkali\documents\repos\civ5mod\cvgamecoredll_expansion2\cvdllunit.h(66). </DESCRIPTION>
+    <FUNCTION>CvDllUnit::CanDisembarkOnto</FUNCTION>
+    <DECORATED>?CanDisembarkOnto@CvDllUnit@@UBG_NPAVICvPlot1@@0_N@Z</DECORATED>
+    <FUNCLINE>230</FUNCLINE>
+    <PATH></PATH>
+  </DEFECT>
+</DEFECTS>
