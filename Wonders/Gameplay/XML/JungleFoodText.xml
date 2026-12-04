@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<Language_en_US>
+		<Row Tag="TXT_KEY_MISC_CLEARING_JUNGLE_FOOD">
+			<Text>Clearing the {1_FeatureName} gave +{2_Num} [ICON_FOOD] Food to {3_CityName}.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MISC_CLEARING_MARSH_FOOD_AND_PROD">
+			<Text>Clearing the {1_FeatureName} gave +{2_Num} [ICON_FOOD] Food and +{2_Num} [ICON_PRODUCTION] Production to {3_CityName}.</Text>
+		</Row>
+	</Language_en_US>
+	<Language_ru_RU>
+		<Row Tag="TXT_KEY_MISC_CLEARING_JUNGLE_FOOD">
+			<Text>Вырубка: {1_FeatureName} принесла +{2_Num} [ICON_FOOD] пищи городу {3_CityName}.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MISC_CLEARING_MARSH_FOOD_AND_PROD">
+			<Text>Очистка: {1_FeatureName} принесла +{2_Num} [ICON_FOOD] пищи и +{2_Num} [ICON_PRODUCTION] производства городу {3_CityName}.</Text>
+		</Row>
+	</Language_ru_RU>
+</GameData>

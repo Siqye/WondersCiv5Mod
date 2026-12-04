@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<!-- Iron is revealed and tradable with Mining -->
+	<Resources>
+		<Update>
+			<Where Type="RESOURCE_IRON"/>
+			<Set TechReveal="TECH_MINING" TechCityTrade="TECH_MINING"/>
+		</Update>
+	</Resources>
+
+	<!-- Clearing jungle and marsh (the builds themselves) requires Mining -->
+	<Builds>
+		<Update>
+			<Where Type="BUILD_REMOVE_JUNGLE"/>
+			<Set PrereqTech="TECH_MINING"/>
+		</Update>
+		<Update>
+			<Where Type="BUILD_REMOVE_MARSH"/>
+			<Set PrereqTech="TECH_MINING"/>
+		</Update>
+	</Builds>
+
+	<!-- Jungle and marsh removal for every build that clears them (mines, plantations, quarries, forts etc.) -->
+	<BuildFeatures>
+		<Update>
+			<Where FeatureType="FEATURE_JUNGLE"/>
+			<Set PrereqTech="TECH_MINING"/>
+		</Update>
+		<Update>
+			<Where FeatureType="FEATURE_MARSH"/>
+			<Set PrereqTech="TECH_MINING"/>
+		</Update>
+	</BuildFeatures>
+</GameData>
