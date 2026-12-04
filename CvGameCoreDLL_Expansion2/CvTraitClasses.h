@@ -80,7 +80,16 @@ public:
 	int GetPolicyCostModifier() const;
 	int GetCityConnectionTradeRouteChange() const;
 	int GetWonderProductionModifier() const;
+
+	// spanish traits
+	int getWonderFoodFlat() const;
+	int getWonderProductionFlat() const;
+	int getWonderGoldFlat() const;
+	int getWonderScinceFlat() const;
+	int getWonderCultureFlat() const;
+	int getWonderFaithFlat() const;
 	int GetPlunderModifier() const;
+
 	int GetImprovementMaintenanceModifier() const;
 	int GetGoldenAgeDurationModifier() const;
 	int GetGoldenAgeMoveChange() const;
@@ -201,7 +210,17 @@ protected:
 	int m_iCapitalThemingBonusModifier;
 	int m_iPolicyCostModifier;
 	int m_iCityConnectionTradeRouteChange;
-	int m_iWonderProductionModifier;
+	int m_iWonderProductionModifier; // old spain
+	// new spain
+
+	int m_iWonderFoodFlat;
+	int m_iWonderProductionFlat;
+	int m_iWonderGoldFlat;
+	int m_iWonderScinceFlat;
+	int m_iWonderCultureFlat;
+	int m_iWonderFaithFlat;
+
+	// end of new spain
 	int m_iPlunderModifier;
 	int m_iImprovementMaintenanceModifier;
 	int m_iGoldenAgeDurationModifier;
@@ -807,6 +826,16 @@ private:
 	int m_iPolicyCostModifier;
 	int m_iCityConnectionTradeRouteChange;
 	int m_iWonderProductionModifier;
+	// new spanish traits
+
+	int m_iWonderFoodFlat;
+	int m_iWonderProductionFlat;
+	int m_iWonderGoldFlat;
+	int m_iWonderScinceFlat;
+	int m_iWonderCultureFlat;
+	int m_iWonderFaithFlat;
+
+	//end of spanish trait
 	int m_iPlunderModifier;
 	int m_iImprovementMaintenanceModifier;
 	int m_iGoldenAgeDurationModifier;

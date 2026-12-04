@@ -47,6 +47,14 @@ CvTraitEntry::CvTraitEntry() :
 	m_iPolicyCostModifier(0),
 	m_iCityConnectionTradeRouteChange(0),
 	m_iWonderProductionModifier(0),
+
+	m_iWonderFoodFlat(0),
+	m_iWonderProductionFlat(0),
+	m_iWonderGoldFlat(0),
+	m_iWonderScinceFlat(0),
+	m_iWonderCultureFlat(0),
+	m_iWonderFaithFlat(0),
+
 	m_iPlunderModifier(0),
 	m_iImprovementMaintenanceModifier(0),
 	m_iGoldenAgeDurationModifier(0),
@@ -288,6 +296,31 @@ int CvTraitEntry::GetCityConnectionTradeRouteChange() const
 int CvTraitEntry::GetWonderProductionModifier() const
 {
 	return m_iWonderProductionModifier;
+}
+
+int CvTraitEntry::getWonderFoodFlat() const
+{
+	return m_iWonderFoodFlat;
+}
+int CvTraitEntry::getWonderProductionFlat() const
+{
+	return m_iWonderProductionFlat;
+}
+int CvTraitEntry::getWonderGoldFlat() const
+{
+	return m_iWonderGoldFlat;
+}
+int CvTraitEntry::getWonderScinceFlat() const
+{
+	return m_iWonderScinceFlat;
+}
+int CvTraitEntry::getWonderCultureFlat() const
+{
+	return m_iWonderCultureFlat;
+}
+int CvTraitEntry::getWonderFaithFlat() const
+{
+	return m_iWonderFaithFlat;
 }
 
 /// Accessor:: boost in gold received from cities and barbarian camps

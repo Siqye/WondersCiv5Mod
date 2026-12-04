@@ -347,7 +347,7 @@ void CvCity::init(int iID, PlayerTypes eOwner, int iX, int iY, bool bBumpUnits, 
 	owningPlayer.UpdatePlots();
 
 	//SCRIPT call ' bool citiesDestroyFeatures(iX, iY);'
-	if(pPlot->getFeatureType() != NO_FEATURE)
+	if(pPlot->getFeatureType() != NO_FEATURE && pPlot->getFeatureType() != FEATURE_OASIS)
 	{
 		pPlot->setFeatureType(NO_FEATURE);
 	}

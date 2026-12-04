@@ -1,0 +1,7 @@
+Link failed
+At C:\Users\pkali\Documents\repos\civ5mod\build_vs2008.ps1:56 char:23
++     if ($LASTEXITCODE) { throw 'Link failed' }
++                          ~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Link failed:String) [], RuntimeException
+    + FullyQualifiedErrorId : Link failed
+ 

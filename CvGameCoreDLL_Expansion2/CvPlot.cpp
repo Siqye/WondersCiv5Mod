@@ -1,5 +1,5 @@
 /*	-------------------------------------------------------------------------------------------------------
-	© 1991-2012 Take-Two Interactive Software and its subsidiaries.  Developed by Firaxis Games.  
+	ï¿½ 1991-2012 Take-Two Interactive Software and its subsidiaries.  Developed by Firaxis Games.  
 	Sid Meier's Civilization V, Civ, Civilization, 2K Games, Firaxis Games, Take-Two Interactive Software 
 	and their respective logos are all trademarks of Take-Two interactive Software, Inc.  
 	All other marks and trademarks are the property of their respective owners.  
@@ -6990,15 +6990,6 @@ int CvPlot::calculateNatureYield(YieldTypes eYield, TeamTypes eTeam, bool bIgnor
 						iMod += iReligionMod;
 					}
 				}
-
-				iYieldChange += GET_PLAYER((PlayerTypes)m_eOwner).GetPlayerTraits()->GetYieldChangeNaturalWonder(eYield);
-
-				iMod += GET_PLAYER((PlayerTypes)m_eOwner).GetPlayerTraits()->GetNaturalWonderYieldModifier();
-				if(iMod > 0)
-				{
-					iYieldChange *= (100 + iMod);
-					iYieldChange /= 100;
-				}
 			}
 
 			if(pFeatureInfo->isYieldNotAdditive())
@@ -7450,12 +7441,33 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay)
 
 	if(bCity)
 	{
-		iYield = std::max(iYield, kYield.getMinCity());
+		if(eYield == YIELD_FOOD)
+		{
+			if(getTerrainType() == TERRAIN_DESERT && isRiver())
+			{
+				iYield = 4;
+			}
+			else
+			{
+				iYield += 2;
+			}
+		}
+		else if(eYield == YIELD_PRODUCTION)
+		{
+			if(getFeatureType() == FEATURE_OASIS)
+			{
+				iYield += 2;
+			}
+		}
+		else
+		{
+			iYield = std::max(iYield, kYield.getMinCity());
+		}
 
 		// Mod for Player; used for Policies and such
 		int iTemp = GET_PLAYER(getOwner()).GetCityYieldChange(eYield);	// In hundreds - will be added to capitalYieldChange below
 
-		// Coastal City Mod
+		// Coastal
 		if(pCity->isCoastal())
 		{
 			iYield += GET_PLAYER(getOwner()).GetCoastalCityYieldChange(eYield);
@@ -8783,12 +8795,41 @@ bool CvPlot::changeBuildProgress(BuildTypes eBuild, int iChange, PlayerTypes ePl
 
 					iProduction = getFeatureProduction(eBuild, ePlayer, &pCity);
 
+					if(getFeatureType() == FEATURE_JUNGLE && pCity != NULL)
+					{
+						int iDistance = plotDistance(getX(), getY(), pCity->getX(), pCity->getY());
+						int iFood = std::max(0, 11 - std::max(1, iDistance));
+						if(iFood > 0)
+						{
+							pCity->changeFood(iFood);
+							if(pCity->getOwner() == GC.getGame().getActivePlayer())
+							{
+								GetLocalizedText("TXT_KEY_MISC_CLEARING_JUNGLE_FOOD", GC.getFeatureInfo(getFeatureType())->GetTextKey(), iFood, pCity->getNameKey());
+								GC.GetEngineUserInterface()->AddCityMessage(0, pCity->GetIDInfo(), pCity->getOwner(), false, GC.getEVENT_MESSAGE_TIME(), strBuffer);
+							}
+						}
+					} else if (getFeatureType() == FEATURE_MARSH) {
+						int iDistance = plotDistance(getX(), getY(), pCity->getX(), pCity->getY());
+						int iReward = std::max(0, 6 - std::max(1, iDistance));
+
+						if (iReward > 0)
+						{
+							pCity->changeFood(iReward);
+							pCity->changeProduction(iReward);
+							if (pCity->getOwner() == GC.getGame().getActivePlayer())
+							{
+								GetLocalizedText("TXT_KEY_MISC_CLEARING_MARSH_FOOD_AND_PROD", GC.getFeatureInfo(getFeatureType())->GetTextKey(), iReward, pCity->getNameKey());
+								GC.GetEngineUserInterface()->AddCityMessage(0, pCity->GetIDInfo(), pCity->getOwner(), false, GC.getEVENT_MESSAGE_TIME(), strBuffer);
+							}
+						}
+					}
+
 					if(iProduction > 0)
 					{
 						pCity->changeFeatureProduction(iProduction);
 						if(pCity->getOwner() == GC.getGame().getActivePlayer())
 						{
-							strBuffer = GetLocalizedText("TXT_KEY_MISC_CLEARING_FEATURE_RESOURCE", GC.getFeatureInfo(getFeatureType())->GetTextKey(), iProduction, pCity->getNameKey());
+							strBuffer = GetLocalizedText("TXT_KEY_MISC_CLEARING_MARSH_FOOD_AND_PROD", GC.getFeatureInfo(getFeatureType())->GetTextKey(), iProduction, pCity->getNameKey());
 							GC.GetEngineUserInterface()->AddCityMessage(0, pCity->GetIDInfo(), pCity->getOwner(), false, GC.getEVENT_MESSAGE_TIME(), strBuffer);
 						}
 					}
@@ -10178,12 +10219,40 @@ int CvPlot::getYieldWithBuild(BuildTypes eBuild, YieldTypes eYield, bool bWithUp
 
 	if(bCity)
 	{
-		iYield = std::max(iYield, kYield.getMinCity());
+		// mod check
+		CvString msg; msg.Format("MYMOD: reached");
+		FILogFile* pLog = LOGFILEMGR.GetLog("MyMod.log", FILogFile::kDontTimeStamp);
+		pLog->Msg(msg);
+
+		
+		// added to city
+		if(eYield == YIELD_FOOD)
+		{
+			if(getTerrainType() == TERRAIN_DESERT && isRiver())
+			{
+				iYield = 4;
+			}
+			else
+			{
+				iYield += 2;
+			}
+		}
+		else if(eYield == YIELD_PRODUCTION)
+		{
+			if(getFeatureType() == FEATURE_OASIS)
+			{
+				iYield += 2;
+			}
+		}
+		else
+		{
+			iYield = std::max(iYield, kYield.getMinCity());
+		}
 
 		// Mod for Player; used for Policies and such
 		int iTemp = GET_PLAYER(getOwner()).GetCityYieldChange(eYield);	// In hundreds - will be added to capitalYieldChange below
 
-		// Coastal City Mod
+
 		if(pCity->isCoastal())
 		{
 			iYield += GET_PLAYER(getOwner()).GetCoastalCityYieldChange(eYield);
