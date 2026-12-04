@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DEFECTS>
+  <DEFECT>
+    <SFA>
+      <FILEPATH>C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization V SDK\CvGameCoreSource\CvGameCoreDLL\</FILEPATH>
+      <FILENAME>CvDllCombatInfo.cpp</FILENAME>
+      <LINE>15</LINE>
+      <COLUMN>17</COLUMN>
+    </SFA>
+    <DEFECTCODE>28251</DEFECTCODE>
+    <DESCRIPTION>Inconsistent annotation for '{ctor}': this instance has no annotations. See c:\program files (x86)\steam\steamapps\common\sid meier's civilization v sdk\cvgamecoresource\cvgamecoredll\cvdllcombatinfo.h(14). </DESCRIPTION>
+    <FUNCTION>CvDllCombatInfo::{ctor}</FUNCTION>
+    <DECORATED>??0CvDllCombatInfo@@QAE@PAVCvCombatInfo@@@Z</DECORATED>
+    <FUNCLINE>15</FUNCLINE>
+    <PATH></PATH>
+  </DEFECT>
+</DEFECTS>

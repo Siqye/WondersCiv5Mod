@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DEFECTS>
+  <DEFECT>
+    <SFA>
+      <FILEPATH>C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization V SDK\CvGameCoreSource\CvGameCoreDLL\</FILEPATH>
+      <FILENAME>CvPlot.cpp</FILENAME>
+      <LINE>6105</LINE>
+      <COLUMN>79</COLUMN>
+    </SFA>
+    <DEFECTCODE>6011</DEFECTCODE>
+    <DESCRIPTION>Dereferencing NULL pointer 'gGlobals.getRouteInfo(this-&gt;getRouteType())'. </DESCRIPTION>
+    <FUNCTION>CvPlot::setPlotCity</FUNCTION>
+    <DECORATED>?setPlotCity@CvPlot@@QAEXPAVCvCity@@@Z</DECORATED>
+    <FUNCLINE>6044</FUNCLINE>
+    <PROBABILITY>1</PROBABILITY>
+    <RANK>4</RANK>
+    <CATEGORY>
+      <RULECATEGORY>mspft</RULECATEGORY>
+    </CATEGORY>
+    <PATH>
+      <SFA>
+        <FILEPATH>C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization V SDK\CvGameCoreSource\CvGameCoreDLL\</FILEPATH>
+        <FILENAME>CvPlot.cpp</FILENAME>
+        <LINE>6046</LINE>
+        <COLUMN>9</COLUMN>
+      </SFA>
+      <SFA>
+        <FILEPATH>C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization V SDK\CvGameCoreSource\CvGameCoreDLL\</FILEPATH>
+        <FILENAME>CvPlot.cpp</FILENAME>
+        <LINE>6047</LINE>
+        <COLUMN>5</COLUMN>
+      </SFA>
+      <SFA>
+        <FILEPATH>C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization V SDK\CvGameCoreSource\CvGameCoreDLL\</FILEPATH>
+        <FILENAME>CvPlot.cpp</FILENAME>
+        <LINE>6049</LINE>
+        <COLUMN>19</COLUMN>
+        <KEYEVENT>
+          <ID>1</ID>
+          <KIND>branch</KIND>
+          <IMPORTANCE>Full</IMPORTANCE>
+          <MESSAGE>Enter this branch, (assume 'this-&gt;getPlotCity()!=pNewValue')</MESSAGE>
+        </KEYEVENT>
+      </SFA>
+      <SFA>
+        <FILEPATH>C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization V SDK\CvGameCoreSource\CvGameCoreDLL\</FILEPATH>
+        <FILENAME>CvPlot.cpp</FILENAME>
+        <LINE>6051</LINE>
+        <COLUMN>12</COLUMN>
+        <KEYEVENT>
+          <ID>2</ID>
+          <KIND>branch</KIND>
+          <IMPORTANCE>Full</IMPORTANCE>
+          <MESSAGE>Skip this branch, (assume 'this-&gt;isCity()' is false)</MESSAGE>
+        </KEYEVENT>
+      </SFA>
+      <SFA>
+        <FILEPATH>C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization V SDK\CvGameCoreSource\CvGameCoreDLL\</FILEPATH>
+        <FILENAME>CvPlot.cpp</FILENAME>
+        <LINE>6077</LINE>
+        <COLUMN>16</COLUMN>
+        <KEYEVENT>
+          <ID>3</ID>
+          <KIND>branch</KIND>
+          <IMPORTANCE>Full</IMPORTANCE>
+          <MESSAGE>Skip this branch, (assume 'pNewValue!=0' is false)</MESSAGE>
+        </KEYEVENT>
+      </SFA>
+      <SFA>
+        <FILEPATH>C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization V SDK\CvGameCoreSource\CvGameCoreDLL\</FILEPATH>
+        <FILENAME>CvPlot.cpp</FILENAME>
+        <LINE>6083</LINE>
+        <COLUMN>19</COLUMN>
+      </SFA>
+      <SFA>
+        <FILEPATH>C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization V SDK\CvGameCoreSource\CvGameCoreDLL\</FILEPATH>
+        <FILENAME>CvPlot.cpp</FILENAME>
+        <LINE>6086</LINE>
+        <COLUMN>12</COLUMN>
+        <KEYEVENT>
+          <ID>4</ID>
+          <KIND>branch</KIND>
+          <IMPORTANCE>Full</IMPORTANCE>
+          <MESSAGE>Enter this branch, (assume 'this-&gt;isCity()')</MESSAGE>
+        </KEYEVENT>
+      </SFA>
+      <SFA>
+        <FILEPATH>C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization V SDK\CvGameCoreSource\CvGameCoreDLL\</FILEPATH>
+        <FILENAME>CvPlot.cpp</FILENAME>
+        <LINE>6088</LINE>
+        <COLUMN>11</COLUMN>
+      </SFA>
+      <SFA>
+        <FILEPATH>C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization V SDK\CvGameCoreSource\CvGameCoreDLL\</FILEPATH>
+        <FILENAME>CvPlot.cpp</FILENAME>
+        <LINE>6088</LINE>
+        <COLUMN>19</COLUMN>
+        <KEYEVENT>
+          <ID>5</ID>
+          <KIND>branch</KIND>
+          <IMPORTANCE>Full</IMPORTANCE>
+          <MESSAGE>Enter this loop, (assume 'iI&lt;((37))')</MESSAGE>
+        </KEYEVENT>
+      </SFA>
+      <SFA>
+        <FILEPATH>C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization V SDK\CvGameCoreSource\CvGameCoreDLL\</FILEPATH>
+        <FILENAME>CvPlot.cpp</FILENAME>
+        <LINE>6090</LINE>
+        <COLUMN>14</COLUMN>
+      </SFA>
+      <SFA>
+        <FILEPATH>C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization V SDK\CvGameCoreSource\CvGameCoreDLL\</FILEPATH>
+        <FILENAME>CvPlot.cpp</FILENAME>
+        <LINE>6092</LINE>
+        <COLUMN>18</COLUMN>
+        <KEYEVENT>
+          <ID>6</ID>
+          <KIND>branch</KIND>
+          <IMPORTANCE>Full</IMPORTANCE>
+          <MESSAGE>Skip this branch, (assume 'pLoopPlot!=0' is false)</MESSAGE>
+        </KEYEVENT>
+      </SFA>
+      <SFA>
+        <FILEPATH>C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization V SDK\CvGameCoreSource\CvGameCoreDLL\</FILEPATH>
+        <FILENAME>CvPlot.cpp</FILENAME>
+        <LINE>6088</LINE>
+        <COLUMN>37</COLUMN>
+      </SFA>
+      <SFA>
+        <FILEPATH>C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization V SDK\CvGameCoreSource\CvGameCoreDLL\</FILEPATH>
+        <FILENAME>CvPlot.cpp</FILENAME>
+        <LINE>6088</LINE>
+        <COLUMN>19</COLUMN>
+        <KEYEVENT>
+          <ID>7</ID>
+          <KIND>branch</KIND>
+          <IMPORTANCE>Full</IMPORTANCE>
+          <MESSAGE>Enter this loop, (assume 'iI&lt;((37))')</MESSAGE>
+        </KEYEVENT>
+      </SFA>
+      <SFA>
+        <FILEPATH>C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization V SDK\CvGameCoreSource\CvGameCoreDLL\</FILEPATH>
+        <FILENAME>CvPlot.cpp</FILENAME>
+        <LINE>6090</LINE>
+        <COLUMN>14</COLUMN>
+      </SFA>
+      <SFA>
+        <FILEPATH>C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization V SDK\CvGameCoreSource\CvGameCoreDLL\</FILEPATH>
+        <FILENAME>CvPlot.cpp</FILENAME>
+        <LINE>6092</LINE>
+        <COLUMN>18</COLUMN>
+        <KEYEVENT>
+          <ID>8</ID>
+          <KIND>branch</KIND>
+          <IMPORTANCE>Full</IMPORTANCE>
+          <MESSAGE>Skip this branch, (assume 'pLoopPlot!=0' is false)</MESSAGE>
+        </KEYEVENT>
+      </SFA>
+      <SFA>
+        <FILEPATH>C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization V SDK\CvGameCoreSource\CvGameCoreDLL\</FILEPATH>
+        <FILENAME>CvPlot.cpp</FILENAME>
+        <LINE>6088</LINE>
+        <COLUMN>37</COLUMN>
+      </SFA>
+      <SFA>
+        <FILEPATH>C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization V SDK\CvGameCoreSource\CvGameCoreDLL\</FILEPATH>
+        <FILENAME>CvPlot.cpp</FILENAME>
+        <LINE>6088</LINE>
+        <COLUMN>19</COLUMN>
+        <KEYEVENT>
+          <ID>9</ID>
+          <KIND>branch</KIND>
+          <IMPORTANCE>Full</IMPORTANCE>
+          <MESSAGE>Continue this loop, (assume 'iI&lt;((37))')</MESSAGE>
+        </KEYEVENT>
+      </SFA>
+      <SFA>
+        <FILEPATH>C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization V SDK\CvGameCoreSource\CvGameCoreDLL\</FILEPATH>
+        <FILENAME>CvPlot.cpp</FILENAME>
+        <LINE>6100</LINE>
+        <COLUMN>34</COLUMN>
+        <KEYEVENT>
+          <ID>10</ID>
+          <KIND>branch</KIND>
+          <IMPORTANCE>Full</IMPORTANCE>
+          <MESSAGE>Enter this branch, (assume '&lt;branch condition&gt;')</MESSAGE>
+        </KEYEVENT>
+      </SFA>
+      <SFA>
+        <FILEPATH>C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization V SDK\CvGameCoreSource\CvGameCoreDLL\</FILEPATH>
+        <FILENAME>CvPlot.cpp</FILENAME>
+        <LINE>6103</LINE>
+        <COLUMN>30</COLUMN>
+        <KEYEVENT>
+          <ID>11</ID>
+          <KIND>branch</KIND>
+          <IMPORTANCE>Full</IMPORTANCE>
+          <MESSAGE>Enter this branch, (assume '&lt;branch condition&gt;')</MESSAGE>
+        </KEYEVENT>
+      </SFA>
+      <SFA>
+        <FILEPATH>C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization V SDK\CvGameCoreSource\CvGameCoreDLL\</FILEPATH>
+        <FILENAME>CvPlot.cpp</FILENAME>
+        <LINE>6105</LINE>
+        <COLUMN>79</COLUMN>
+        <KEYEVENT>
+          <ID>12</ID>
+          <KIND>usage</KIND>
+          <IMPORTANCE>Full</IMPORTANCE>
+          <MESSAGE>'&lt;symbol&gt;' is an Input to 'CvGlobals::getRouteInfo' (declared at c:\program files (x86)\steam\steamapps\common\sid meier's civilization v sdk\cvgamecoresource\cvgamecoredll\cvglobals.h:330)</MESSAGE>
+        </KEYEVENT>
+      </SFA>
+      <SFA>
+        <FILEPATH>C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization V SDK\CvGameCoreSource\CvGameCoreDLL\</FILEPATH>
+        <FILENAME>CvPlot.cpp</FILENAME>
+        <LINE>6105</LINE>
+        <COLUMN>79</COLUMN>
+        <KEYEVENT>
+          <ID>13</ID>
+          <KIND>usage</KIND>
+          <IMPORTANCE>Essential</IMPORTANCE>
+          <MESSAGE>'&lt;symbol&gt;' is dereferenced, but may still be NULL</MESSAGE>
+        </KEYEVENT>
+      </SFA>
+    </PATH>
+  </DEFECT>
+</DEFECTS>

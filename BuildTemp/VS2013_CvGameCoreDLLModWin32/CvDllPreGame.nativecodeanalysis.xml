@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DEFECTS>
+  <DEFECT>
+    <SFA>
+      <FILEPATH>c:\program files (x86)\steam\steamapps\common\sid meier's civilization v sdk\cvgamecoresource\cvgamecoredllutil\include\</FILEPATH>
+      <FILENAME>cvdllinterfaces.h</FILENAME>
+      <LINE>1628</LINE>
+      <COLUMN>22</COLUMN>
+    </SFA>
+    <DEFECTCODE>28204</DEFECTCODE>
+    <DESCRIPTION>'SetLoadFileName' has an override at `c:\program files (x86)\steam\steamapps\common\sid meier's civilization v sdk\cvgamecoresource\cvgamecoredll\cvdllpregame.h(230)` and only the override is annotated for _Param_(1): when an override is annotated, the base (this function) should be similarly annotated.</DESCRIPTION>
+    <FUNCTION></FUNCTION>
+    <DECORATED></DECORATED>
+    <FUNCLINE>0</FUNCLINE>
+    <PATH></PATH>
+  </DEFECT>
+  <DEFECT>
+    <SFA>
+      <FILEPATH>C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization V SDK\CvGameCoreSource\CvGameCoreDLL\</FILEPATH>
+      <FILENAME>CvDllPreGame.cpp</FILENAME>
+      <LINE>1089</LINE>
+      <COLUMN>19</COLUMN>
+    </SFA>
+    <DEFECTCODE>28251</DEFECTCODE>
+    <DESCRIPTION>Inconsistent annotation for 'SetLoadFileName': this instance has no annotations. See c:\program files (x86)\steam\steamapps\common\sid meier's civilization v sdk\cvgamecoresource\cvgamecoredll\cvdllpregame.h(230). </DESCRIPTION>
+    <FUNCTION>CvDllPreGame::SetLoadFileName</FUNCTION>
+    <DECORATED>?SetLoadFileName@CvDllPreGame@@UAGXPBDW4StorageLocation@@@Z</DECORATED>
+    <FUNCLINE>1089</FUNCLINE>
+    <PATH></PATH>
+  </DEFECT>
+</DEFECTS>

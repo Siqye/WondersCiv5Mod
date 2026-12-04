@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DEFECTS>
+  <DEFECT>
+    <SFA>
+      <FILEPATH>C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization V SDK\CvGameCoreSource\CvGameCoreDLL\Lua\</FILEPATH>
+      <FILENAME>CvLuaEnums.cpp</FILENAME>
+      <LINE>923</LINE>
+      <COLUMN>17</COLUMN>
+    </SFA>
+    <DEFECTCODE>28251</DEFECTCODE>
+    <DESCRIPTION>Inconsistent annotation for 'RegisterDynamicEnums': this instance has no annotations. See c:\program files (x86)\steam\steamapps\common\sid meier's civilization v sdk\cvgamecoresource\cvgamecoredll\lua\cvluaenums.h(35). </DESCRIPTION>
+    <FUNCTION>CvLuaEnums::RegisterDynamicEnums</FUNCTION>
+    <DECORATED>?RegisterDynamicEnums@CvLuaEnums@@KAXPAUlua_State@@PBD111@Z</DECORATED>
+    <FUNCLINE>923</FUNCLINE>
+    <PATH></PATH>
+  </DEFECT>
+</DEFECTS>

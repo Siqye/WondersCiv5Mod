@@ -1,0 +1,15 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Sid Meier's Civilization V SDK\\CvGameCoreSource\\BuildTemp\\VS2013_CvGameCoreDLL_Expansion2ModWin32\\CvDllMap.obj",
+            "outputs": [
+                "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Sid Meier's Civilization V SDK\\CvGameCoreSource\\BuildTemp\\VS2013_CvGameCoreDLL_Expansion2ModWin32\\CvDllMap.h.obj.dt.module.json",
+                "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Sid Meier's Civilization V SDK\\CvGameCoreSource\\BuildTemp\\VS2013_CvGameCoreDLL_Expansion2ModWin32\\CvDllMap.h.obj.dt.d.json",
+                "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Sid Meier's Civilization V SDK\\CvGameCoreSource\\\\BuildTemp\\VS2013_CvGameCoreDLL_Expansion2ModWin32\\CvGameCoreDLL_Expansion2Win32Mod.pch"
+            ],
+            "requires": []
+        }
+    ]
+}
