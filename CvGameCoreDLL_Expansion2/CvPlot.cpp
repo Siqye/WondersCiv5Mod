@@ -7294,22 +7294,30 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay)
 
 	iYield = calculateNatureYield(eYield, ((ePlayer != NO_PLAYER) ? GET_PLAYER(ePlayer).getTeam() : NO_TEAM));
 
-	if (IsNaturalWonder()) {
+	if (IsNaturalWonder() && ePlayer != NO_PLAYER) {
 		int iAditionalWonderYield = 0;
 
 		switch (eYield) {
 		case YIELD_FOOD:
 			iAditionalWonderYield = GET_PLAYER(ePlayer).GetPlayerTraits()->getWonderFoodFlat();
+			break;
 		case YIELD_PRODUCTION:
 			iAditionalWonderYield = GET_PLAYER(ePlayer).GetPlayerTraits()->getWonderProductionFlat();
+			break;
 		case YIELD_GOLD:
 			iAditionalWonderYield = GET_PLAYER(ePlayer).GetPlayerTraits()->getWonderGoldFlat();
+			break;
 		case YIELD_SCIENCE:
 			iAditionalWonderYield = GET_PLAYER(ePlayer).GetPlayerTraits()->getWonderScinceFlat();
+			break;
 		case YIELD_CULTURE:
 			iAditionalWonderYield = GET_PLAYER(ePlayer).GetPlayerTraits()->getWonderCultureFlat();
+			break;
 		case YIELD_FAITH:
 			iAditionalWonderYield = GET_PLAYER(ePlayer).GetPlayerTraits()->getWonderFaithFlat();
+			break;
+		default:
+			break;
 		}
 
 		if (iAditionalWonderYield > 0) {

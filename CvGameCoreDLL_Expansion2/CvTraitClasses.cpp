@@ -930,6 +930,12 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 	m_iNearbyImprovementCombatBonus			= kResults.GetInt("NearbyImprovementCombatBonus");
 	m_iNearbyImprovementBonusRange			= kResults.GetInt("NearbyImprovementBonusRange");
 	m_iCultureBuildingYieldChange			= kResults.GetInt("CultureBuildingYieldChange");
+	m_iWonderFoodFlat						= kResults.GetInt("WonderFoodFlat");
+	m_iWonderProductionFlat					= kResults.GetInt("WonderProductionFlat");
+	m_iWonderGoldFlat						= kResults.GetInt("WonderGoldFlat");
+	m_iWonderScinceFlat						= kResults.GetInt("WonderScinceFlat");
+	m_iWonderCultureFlat					= kResults.GetInt("WonderCultureFlat");
+	m_iWonderFaithFlat						= kResults.GetInt("WonderFaithFlat");
 	m_iCombatBonusVsHigherTech				= kResults.GetInt("CombatBonusVsHigherTech");
 	m_iCombatBonusVsLargerCiv				= kResults.GetInt("CombatBonusVsLargerCiv");
 	m_iLandUnitMaintenanceModifier          = kResults.GetInt("LandUnitMaintenanceModifier");
@@ -1393,6 +1399,12 @@ void CvPlayerTraits::InitPlayerTraits()
 			m_iNearbyImprovementCombatBonus += trait->GetNearbyImprovementCombatBonus();
 			m_iNearbyImprovementBonusRange += trait->GetNearbyImprovementBonusRange();
 			m_iCultureBuildingYieldChange += trait->GetCultureBuildingYieldChange();
+			m_iWonderFoodFlat += trait->getWonderFoodFlat();
+			m_iWonderProductionFlat += trait->getWonderProductionFlat();
+			m_iWonderGoldFlat += trait->getWonderGoldFlat();
+			m_iWonderScinceFlat += trait->getWonderScinceFlat();
+			m_iWonderCultureFlat += trait->getWonderCultureFlat();
+			m_iWonderFaithFlat += trait->getWonderFaithFlat();
 			m_iCombatBonusVsHigherTech += trait->GetCombatBonusVsHigherTech();
 			m_iCombatBonusVsLargerCiv += trait->GetCombatBonusVsLargerCiv();
 			m_iLandUnitMaintenanceModifier += trait->GetLandUnitMaintenanceModifier();
@@ -1647,6 +1659,12 @@ void CvPlayerTraits::Reset()
 	m_iNearbyImprovementCombatBonus = 0;
 	m_iNearbyImprovementBonusRange = 0;
 	m_iCultureBuildingYieldChange = 0;
+	m_iWonderFoodFlat = 0;
+	m_iWonderProductionFlat = 0;
+	m_iWonderGoldFlat = 0;
+	m_iWonderScinceFlat = 0;
+	m_iWonderCultureFlat = 0;
+	m_iWonderFaithFlat = 0;
 	m_iCombatBonusVsHigherTech = 0;
 	m_iCombatBonusVsLargerCiv = 0;
 	m_iLandUnitMaintenanceModifier = 0;
@@ -2589,6 +2607,25 @@ void CvPlayerTraits::Read(FDataStream& kStream)
 
 	kStream >> m_iCultureBuildingYieldChange;
 
+	if (uiVersion >= 20)
+	{
+		kStream >> m_iWonderFoodFlat;
+		kStream >> m_iWonderProductionFlat;
+		kStream >> m_iWonderGoldFlat;
+		kStream >> m_iWonderScinceFlat;
+		kStream >> m_iWonderCultureFlat;
+		kStream >> m_iWonderFaithFlat;
+	}
+	else
+	{
+		m_iWonderFoodFlat = 0;
+		m_iWonderProductionFlat = 0;
+		m_iWonderGoldFlat = 0;
+		m_iWonderScinceFlat = 0;
+		m_iWonderCultureFlat = 0;
+		m_iWonderFaithFlat = 0;
+	}
+
 	kStream >> m_iCombatBonusVsHigherTech;
 
 	kStream >> m_iCombatBonusVsLargerCiv;
@@ -2886,7 +2923,7 @@ void CvPlayerTraits::Read(FDataStream& kStream)
 void CvPlayerTraits::Write(FDataStream& kStream)
 {
 	// Current version number
-	uint uiVersion = 19;
+	uint uiVersion = 20;
 	kStream << uiVersion;
 
 	kStream << m_iGreatPeopleRateModifier;
@@ -2933,6 +2970,12 @@ void CvPlayerTraits::Write(FDataStream& kStream)
 	kStream << m_iNearbyImprovementCombatBonus;
 	kStream << m_iNearbyImprovementBonusRange;
 	kStream << m_iCultureBuildingYieldChange;
+	kStream << m_iWonderFoodFlat;
+	kStream << m_iWonderProductionFlat;
+	kStream << m_iWonderGoldFlat;
+	kStream << m_iWonderScinceFlat;
+	kStream << m_iWonderCultureFlat;
+	kStream << m_iWonderFaithFlat;
 	kStream << m_iCombatBonusVsHigherTech;
 	kStream << m_iCombatBonusVsLargerCiv;
 	kStream << m_iLandUnitMaintenanceModifier;
