@@ -853,7 +853,7 @@ void CvGameReligions::FoundReligion(PlayerTypes ePlayer, ReligionTypes eReligion
 	{
 		strcpy_s(kReligion.m_szCustomName, szCustomName);
 	}
-
+		
 	// Found it
 	m_CurrentReligions.push_back(kReligion);
 
@@ -1010,6 +1010,7 @@ CvGameReligions::FOUNDING_RESULT CvGameReligions::CanFoundReligion(PlayerTypes e
 			for(int iSrcBelief = (*it).m_Beliefs.GetNumBeliefs(); iSrcBelief--;)
 			{
 				BeliefTypes eSrcBelief = (*it).m_Beliefs.GetBelief(iSrcBelief);
+
 				if(eSrcBelief != NO_BELIEF)
 				{
 					for(int iDestBelief = kReligion.m_Beliefs.GetNumBeliefs(); iDestBelief--;)
