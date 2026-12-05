@@ -7246,9 +7246,8 @@ int CvPlot::calculateImprovementYieldChange(ImprovementTypes eImprovement, Yield
 //	--------------------------------------------------------------------------------
 int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay)
 {
-	// changed to nullptr before, was NULL 0
-	CvCity* pCity = nullptr;
-	CvCity* pWorkingCity = nullptr;
+	CvCity* pCity = 0;
+	CvCity* pWorkingCity = 0;
 	ImprovementTypes eImprovement = NO_IMPROVEMENT;
 	RouteTypes eRoute = NO_ROUTE;
 	PlayerTypes ePlayer = NO_PLAYER;
