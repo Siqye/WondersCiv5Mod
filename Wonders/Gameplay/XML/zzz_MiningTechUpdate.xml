@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<Builds>
+		<Update>
+			<Where Type="BUILD_REMOVE_JUNGLE" />
+			<Set PrereqTech="TECH_MINING" />
+		</Update>
+        
+        <Update>
+			<Where Type="BUILD_REMOVE_MARSH" />
+			<Set PrereqTech="TECH_MINING" />
+		</Update>
+	</Builds>
+</GameData>
