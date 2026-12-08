@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<Language_RU_RU>
+		<Update>
+			<Where Tag="TXT_KEY_POLICY_CITIZENSHIP_HELP" />
+			<Set Text="[COLOR_POSITIVE_TEXT]Гражданство[ENDCOLOR][NEWLINE]Увеличивает на 25% скорость создания улучшений на клетках, а возле [ICON_CAPITAL] столицы появляются два отряда рабочих." />
+		</Update>
+	</Language_RU_RU>
+</GameData>

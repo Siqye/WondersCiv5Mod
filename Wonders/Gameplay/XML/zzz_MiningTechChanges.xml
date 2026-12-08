@@ -30,5 +30,10 @@
 			<Where FeatureType="FEATURE_MARSH"/>
 			<Set PrereqTech="TECH_MINING"/>
 		</Update>
+		<!-- Keep swamp clearing at the jungle clearing work time (700). -->
+		<Update>
+			<Where BuildType="BUILD_REMOVE_MARSH" FeatureType="FEATURE_MARSH"/>
+			<Set Time="700"/>
+		</Update>
 	</BuildFeatures>
 </GameData>

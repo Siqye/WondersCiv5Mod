@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<Units>
+		<Update>
+			<Where Type="UNIT_WORKER" />
+			<Set Cost="60" />
+		</Update>
+	</Units>
+</GameData>

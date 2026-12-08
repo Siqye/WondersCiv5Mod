@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<Language_en_US>
+		<Update>
+			<Where Tag="TXT_KEY_POLICY_CITIZENSHIP_HELP" />
+			<Set Text="[COLOR_POSITIVE_TEXT]Citizenship[ENDCOLOR][NEWLINE]Tile improvement construction rate increased by 25% and two Workers appear near the [ICON_CAPITAL] Capital." />
+		</Update>
+	</Language_en_US>
+</GameData>
