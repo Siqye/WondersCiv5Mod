@@ -6275,9 +6275,27 @@ void CvCity::UpdateReligion(ReligionTypes eNewMajority)
 
 				int iReligionYieldChange = pReligion->m_Beliefs.GetCityYieldChange(getPopulation(), (YieldTypes)iYield);
 				BeliefTypes eSecondaryPantheon = GetCityReligions()->GetSecondaryReligionPantheonBelief();
+				const BeliefTypes eGodCraftsmen = (BeliefTypes)GC.getInfoTypeForString("BELIEF_GOD_CRAFTSMEN", true);
+				const TerrainTypes eGrass = (TerrainTypes)GC.getInfoTypeForString("TERRAIN_GRASS", true);
+				if(eGodCraftsmen != NO_BELIEF && pReligion->m_Beliefs.HasBelief(eGodCraftsmen))
+				{
+					if(iYield == YIELD_PRODUCTION && plot()->getTerrainType() == eGrass)
+						iReligionYieldChange++;
+					if(iYield == YIELD_FOOD && getPopulation() < 3)
+						iReligionYieldChange--;
+				}
 				if (eSecondaryPantheon != NO_BELIEF && getPopulation() >= GC.GetGameBeliefs()->GetEntry(eSecondaryPantheon)->GetMinPopulation())
 				{
-					iReligionYieldChange += GC.GetGameBeliefs()->GetEntry(eSecondaryPantheon)->GetCityYieldChange((YieldTypes)iYield);
+					CvBeliefEntry* pPantheonEntry = GC.GetGameBeliefs()->GetEntry(eSecondaryPantheon);
+					int iPantheonYieldChange = pPantheonEntry->GetCityYieldChange((YieldTypes)iYield);
+					if(eGodCraftsmen != NO_BELIEF && eSecondaryPantheon == eGodCraftsmen)
+					{
+						if(iYield == YIELD_PRODUCTION && plot()->getTerrainType() == eGrass)
+							iPantheonYieldChange++;
+						if(iYield == YIELD_FOOD && getPopulation() < 3)
+							iPantheonYieldChange--;
+					}
+					iReligionYieldChange += iPantheonYieldChange;
 				}
 
 				switch(iYield)

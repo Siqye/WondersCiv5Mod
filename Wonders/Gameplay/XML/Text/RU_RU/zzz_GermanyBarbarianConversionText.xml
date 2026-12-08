@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<Language_RU_RU>
+		<Update>
+			<Where Tag="TXT_KEY_TRAIT_CONVERTS_LAND_BARBARIANS" />
+			<Set Text="При уничтожении лагеря варваров вы всегда получаете 25 [ICON_GOLD] золота и отряд. Содержание сухопутных юнитов стоит на 25% дешевле." />
+		</Update>
+	</Language_RU_RU>
+</GameData>

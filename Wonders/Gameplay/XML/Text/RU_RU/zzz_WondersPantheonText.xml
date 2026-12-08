@@ -17,5 +17,13 @@
 			<Where Tag="TXT_KEY_BELIEF_OPEN_SKY" />
 			<Set Text="+1 [ICON_CULTURE] культуры с пастбищ и +1 [ICON_PEACE] веры с лошадей." />
 		</Update>
+		<Update>
+			<Where Tag="TXT_KEY_BELIEF_GOD_CRAFTSMEN" />
+			<Set Text="+1 [ICON_PRODUCTION] производства, если город основан на лугах. При населении 3 и более клетка города также дает +1 [ICON_FOOD] пищи." />
+		</Update>
+		<Update>
+			<Where Tag="TXT_KEY_BELIEF_GOD_KING" />
+			<Set Text="Palace provides +2 [ICON_FOOD] Food, +2 [ICON_HAPPINESS_1] Happiness, and +1 to these yields: [ICON_CULTURE], [ICON_PEACE], [ICON_GOLD], [ICON_PRODUCTION], [ICON_RESEARCH]" />
+		</Update>
 	</Language_RU_RU>
 </GameData>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<Traits>
+		<Update>
+			<Where Type="TRAIT_CONVERTS_LAND_BARBARIANS" />
+			<Set LandBarbarianConversionPercent="100" />
+		</Update>
+	</Traits>
+</GameData>

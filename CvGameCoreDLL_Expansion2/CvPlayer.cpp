@@ -1379,7 +1379,20 @@ void CvPlayer::initFreeUnits(CvGameInitialItemsOverrides& /*kOverrides*/)
 		iFreeCount += gameHandicap.getAIStartingDefenseUnits();
 
 	if(iFreeCount > 0 && !isMinorCiv())
-		addFreeUnitAI(UNITAI_DEFENSE, iFreeCount);
+	{
+		const CivilizationTypes eGreece = (CivilizationTypes)GC.getInfoTypeForString("CIVILIZATION_GREECE", true);
+		const UnitTypes eGreekHoplite = (UnitTypes)GC.getInfoTypeForString("UNIT_GREEK_HOPLITE", true);
+
+		if(getCivilizationType() == eGreece && eGreekHoplite != NO_UNIT)
+		{
+			for(int iStartUnit = 0; iStartUnit < iFreeCount; iStartUnit++)
+				addFreeUnit(eGreekHoplite, UNITAI_DEFENSE);
+		}
+		else
+		{
+			addFreeUnitAI(UNITAI_DEFENSE, iFreeCount);
+		}
+	}
 
 	// Worker units
 	iFreeCount = gameStartEra.getStartingWorkerUnits();

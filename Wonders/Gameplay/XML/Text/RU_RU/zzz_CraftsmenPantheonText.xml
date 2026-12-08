@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<Language_RU_RU>
+		<Update>
+			<Where Tag="TXT_KEY_BELIEF_GOD_CRAFTSMEN" />
+			<Set Text="+1 [ICON_PRODUCTION] производства, если город основан на лугах. При населении 3 и более клетка города также дает +1 [ICON_FOOD] пищи." />
+		</Update>
+	</Language_RU_RU>
+</GameData>
