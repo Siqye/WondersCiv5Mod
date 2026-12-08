@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<Language_RU_RU>
+		<Update>
+			<Where Tag="TXT_KEY_BUILDING_OBSERVATORY_HELP" />
+			<Set Text="Город должен находиться рядом с горой. Обсерватория дает +4 [ICON_RESEARCH] науки и +1 [ICON_RESEARCH] за каждую принадлежащую гору в радиусе 3 клеток." />
+		</Update>
+	</Language_RU_RU>
+</GameData>

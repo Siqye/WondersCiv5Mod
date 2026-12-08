@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<Language_en_US>
+		<Update>
+			<Where Tag="TXT_KEY_BUILDING_OBSERVATORY_HELP" />
+			<Set Text="The city must be adjacent to a Mountain. The Observatory provides +4 [ICON_RESEARCH] Science and +1 [ICON_RESEARCH] Science for each Mountain owned by the city within 3 tiles." />
+		</Update>
+	</Language_en_US>
+</GameData>

@@ -9466,7 +9466,21 @@ int CvCity::GetBaseYieldRateFromBuildings(YieldTypes eIndex) const
 	CvAssertMsg(eIndex >= 0, "eIndex expected to be >= 0");
 	CvAssertMsg(eIndex < NUM_YIELD_TYPES, "eIndex expected to be < NUM_YIELD_TYPES");
 
-	return m_aiBaseYieldRateFromBuildings[eIndex];
+	int iValue = m_aiBaseYieldRateFromBuildings[eIndex];
+	if(eIndex == YIELD_SCIENCE)
+	{
+		const BuildingTypes eObservatory = (BuildingTypes)GC.getInfoTypeForString("BUILDING_OBSERVATORY", true);
+		if(eObservatory != NO_BUILDING && GetCityBuildings()->GetNumActiveBuilding(eObservatory) > 0)
+		{
+			for(int iPlot = 0; iPlot < NUM_CITY_PLOTS; iPlot++)
+			{
+				CvPlot* pCityPlot = plotCity(getX(), getY(), iPlot);
+				if(pCityPlot != NULL && pCityPlot->isMountain() && pCityPlot->getOwner() == getOwner())
+					iValue++;
+			}
+		}
+	}
+	return iValue;
 }
 
 //	--------------------------------------------------------------------------------
