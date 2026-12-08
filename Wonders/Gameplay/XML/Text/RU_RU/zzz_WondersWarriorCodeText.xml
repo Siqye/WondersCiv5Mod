@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<Language_RU_RU>
+		<Update>
+			<Where Tag="TXT_KEY_POLICY_WARRIOR_CODE_HELP" />
+			<Set Text="[COLOR_POSITIVE_TEXT]Кодекс чести[ENDCOLOR][NEWLINE]Дает +5% [ICON_PRODUCTION] к производству подразделений ближнего боя." />
+		</Update>
+	</Language_RU_RU>
+</GameData>
