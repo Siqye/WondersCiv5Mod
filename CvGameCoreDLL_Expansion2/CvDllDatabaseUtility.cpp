@@ -1,5 +1,5 @@
 /*	-------------------------------------------------------------------------------------------------------
-	© 1991-2012 Take-Two Interactive Software and its subsidiaries.  Developed by Firaxis Games.  
+	ï¿½ 1991-2012 Take-Two Interactive Software and its subsidiaries.  Developed by Firaxis Games.  
 	Sid Meier's Civilization V, Civ, Civilization, 2K Games, Firaxis Games, Take-Two Interactive Software 
 	and their respective logos are all trademarks of Take-Two interactive Software, Inc.  
 	All other marks and trademarks are the property of their respective owners.  
@@ -125,26 +125,54 @@ static bool ExecuteDlcGameplayXMLUpdates(Database::Connection& db)
 	strDirectory.resize(uiLastSeparator);
 	strDirectory += "\\Gameplay\\XML";
 
+	std::vector<std::string> kFilePaths;
 	WIN32_FIND_DATAA kFindData;
-	const std::string strSearchPath = strDirectory + "\\*.xml";
-	HANDLE hFind = FindFirstFileA(strSearchPath.c_str(), &kFindData);
-	if(hFind == INVALID_HANDLE_VALUE)
-		return true;
-
-	std::vector<std::string> kFileNames;
-	do
+	HANDLE hFind = FindFirstFileA((strDirectory + "\\*.xml").c_str(), &kFindData);
+	if(hFind != INVALID_HANDLE_VALUE)
 	{
-		if((kFindData.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) == 0)
-			kFileNames.push_back(kFindData.cFileName);
+		do
+		{
+			if((kFindData.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) == 0)
+				kFilePaths.push_back(strDirectory + "\\" + kFindData.cFileName);
+		}
+		while(FindNextFileA(hFind, &kFindData));
+		FindClose(hFind);
 	}
-	while(FindNextFileA(hFind, &kFindData));
-	FindClose(hFind);
-	std::sort(kFileNames.begin(), kFileNames.end());
+
+	// Civ5 package TextData files live in language subfolders beneath Gameplay\\XML\\Text.
+	const std::string strTextDirectory = strDirectory + "\\Text";
+	WIN32_FIND_DATAA kLanguageData;
+	HANDLE hLanguageFind = FindFirstFileA((strTextDirectory + "\\*").c_str(), &kLanguageData);
+	if(hLanguageFind != INVALID_HANDLE_VALUE)
+	{
+		do
+		{
+			if((kLanguageData.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) == 0 ||
+			        strcmp(kLanguageData.cFileName, ".") == 0 || strcmp(kLanguageData.cFileName, "..") == 0)
+				continue;
+			const std::string strLanguageDirectory = strTextDirectory + "\\" + kLanguageData.cFileName;
+			WIN32_FIND_DATAA kTextData;
+			HANDLE hTextFind = FindFirstFileA((strLanguageDirectory + "\\*.xml").c_str(), &kTextData);
+			if(hTextFind != INVALID_HANDLE_VALUE)
+			{
+				do
+				{
+					if((kTextData.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) == 0)
+						kFilePaths.push_back(strLanguageDirectory + "\\" + kTextData.cFileName);
+				}
+				while(FindNextFileA(hTextFind, &kTextData));
+				FindClose(hTextFind);
+			}
+		}
+		while(FindNextFileA(hLanguageFind, &kLanguageData));
+		FindClose(hLanguageFind);
+	}
+	std::sort(kFilePaths.begin(), kFilePaths.end());
 
 	bool bSuccess = true;
-	for(std::vector<std::string>::const_iterator it = kFileNames.begin(); it != kFileNames.end(); ++it)
+	for(std::vector<std::string>::const_iterator it = kFilePaths.begin(); it != kFilePaths.end(); ++it)
 	{
-		const std::string strFilePath = strDirectory + "\\" + *it;
+		const std::string& strFilePath = *it;
 		std::ifstream kFile(strFilePath.c_str(), std::ios::in | std::ios::binary);
 		if(!kFile)
 			continue;
@@ -152,9 +180,10 @@ static bool ExecuteDlcGameplayXMLUpdates(Database::Connection& db)
 		std::ostringstream kContents;
 		kContents << kFile.rdbuf();
 		const std::string strContents = kContents.str();
-		if(strContents.find("<Update>") == std::string::npos ||
-		        strContents.find("<Language_") != std::string::npos ||
-		        strContents.find("<Table name=") != std::string::npos)
+		const bool bHasUpdate = strContents.find("<Update>") != std::string::npos;
+		const bool bHasLanguageRows = strContents.find("<Language_") != std::string::npos &&
+		        strContents.find("<Row") != std::string::npos;
+		if((!bHasUpdate && !bHasLanguageRows) || strContents.find("<Table name=") != std::string::npos)
 			continue;
 
 		wchar_t wszFilePath[MAX_PATH] = {0};
@@ -176,7 +205,7 @@ static bool ExecuteDlcGameplayXMLUpdates(Database::Connection& db)
 		}
 		else
 		{
-			const std::string strMessage = "Loaded DLC XML update: " + *it;
+			const std::string strMessage = "Loaded DLC XML update: " + strFilePath;
 			db.LogMessage(strMessage.c_str());
 		}
 	}
@@ -417,6 +446,7 @@ bool CvDllDatabaseUtility::PerformDatabasePostProcessing()
 	bSuccess &= ExecuteDlcGameplayXMLUpdates(*db);
 
 	db->EndTransaction();
+	Localization::GetStringDictionary().NotifyDatabaseUpdated();
 
 	return bSuccess;
 }

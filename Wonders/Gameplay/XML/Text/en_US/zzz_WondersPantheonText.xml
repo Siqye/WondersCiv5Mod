@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<Language_en_US>
+		<Update>
+			<Where Tag="TXT_KEY_BELIEF_GOD_SEA" />
+			<Set Text="+1 [ICON_PRODUCTION] Production from Fishing Boats and +1 [ICON_FOOD] Food from Pearls." />
+		</Update>
+		<Update>
+			<Where Tag="TXT_KEY_BELIEF_OPEN_SKY" />
+			<Set Text="+1 [ICON_CULTURE] Culture from Pastures and +1 [ICON_PEACE] Faith from Horses." />
+		</Update>
+	</Language_en_US>
+</GameData>

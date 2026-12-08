@@ -21,6 +21,7 @@
 	</GameplaySkin>
   </UISkin>	
   <Gameplay>
+    <GameCore>CvGameCore_Expansion2.dll</GameCore>
     <Directory>Gameplay</Directory>
   </Gameplay>
 </Civ5Package>

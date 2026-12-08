@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<Language_RU_RU>
+		<Update>
+			<Where Tag="TXT_KEY_TECH_BRONZE_WORKING_HELP" />
+			<Set Text="Позволяет строить [COLOR_POSITIVE_TEXT]копейщиков[ENDCOLOR] — военных юнитов, сильных против конных врагов." />
+		</Update>
+		<Update>
+			<Where Tag="TXT_KEY_TECH_MASONRY_HELP" />
+			<Set Text="Позволяет строить [COLOR_POSITIVE_TEXT]стены[ENDCOLOR], которые значительно улучшают защиту городов. Также позволяет рабочим строить каменоломни на [ICON_RES_MARBLE] [COLOR_POSITIVE_TEXT]мраморе[ENDCOLOR]." />
+		</Update>
+		<Update>
+			<Where Tag="TXT_KEY_TECH_MINING_HELP" />
+			<Set Text="Открывает [ICON_RES_IRON] [COLOR_POSITIVE_TEXT]железо[ENDCOLOR]. Позволяет рабочим строить [COLOR_POSITIVE_TEXT]шахты[ENDCOLOR], увеличивающие [ICON_PRODUCTION] производство клеток, а также [COLOR_POSITIVE_TEXT]вырубать леса[ENDCOLOR], [COLOR_POSITIVE_TEXT]вырубать джунгли[ENDCOLOR] и [COLOR_POSITIVE_TEXT]осушать болота[ENDCOLOR], открывая возможность строить другие улучшения." />
+		</Update>
+	</Language_RU_RU>
+</GameData>

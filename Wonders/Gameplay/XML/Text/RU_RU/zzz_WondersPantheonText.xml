@@ -1,12 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <GameData>
-	<Language_en_US>
-		<Update>
-			<Where Tag="TXT_KEY_BELIEF_GOD_SEA" />
-			<Set Text="+1 [ICON_PRODUCTION] Production from Fishing Boats and +1 [ICON_FOOD] Food from Pearls." />
-		</Update>
-	</Language_en_US>
-	<Language_ru_RU>
+	<Language_RU_RU>
 		<Update>
 			<Where Tag="TXT_KEY_BUILDING_CARAVANSARY_HELP" />
 			<Set Text="Увеличивает дальность сухопутных торговых путей на 50%, а доход от них — на 2 [ICON_GOLD] золота. Каждый источник [ICON_RES_BISON] бизонов, обрабатываемый этим городом, приносит +1 [ICON_PRODUCTION] производства." />
@@ -19,5 +13,9 @@
 			<Where Tag="TXT_KEY_BELIEF_GOD_SEA" />
 			<Set Text="+1 [ICON_PRODUCTION] производства от рыбацких лодок и +1 [ICON_FOOD] пищи с жемчуга." />
 		</Update>
-	</Language_ru_RU>
+		<Update>
+			<Where Tag="TXT_KEY_BELIEF_OPEN_SKY" />
+			<Set Text="+1 [ICON_CULTURE] культуры с пастбищ и +1 [ICON_PEACE] веры с лошадей." />
+		</Update>
+	</Language_RU_RU>
 </GameData>
