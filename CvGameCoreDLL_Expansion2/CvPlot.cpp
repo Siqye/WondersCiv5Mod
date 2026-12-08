@@ -7477,7 +7477,8 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay)
 	{
 		if(eYield == YIELD_FOOD)
 		{
-			if(getTerrainType() == TERRAIN_DESERT && isRiver())
+			TerrainTypes eCityTerrain = getTerrainType();
+			if(eCityTerrain == TERRAIN_DESERT && isRiver() && eCityTerrain != TERRAIN_HILL)
 			{
 				iYield = 4;
 			}
