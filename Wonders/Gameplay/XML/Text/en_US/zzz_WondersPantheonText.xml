@@ -17,5 +17,17 @@
 			<Where Tag="TXT_KEY_BELIEF_GOD_CRAFTSMEN" />
 			<Set Text="+1 [ICON_PRODUCTION] Production in cities founded on Grassland. At population 3 or higher, the City tile also yields +1 [ICON_FOOD] Food." />
 		</Update>
+		<Update>
+			<Where Tag="TXT_KEY_BELIEF_GOD_CRAFTSMEN" />
+			<Set Text="+1 [ICON_PRODUCTION] Production in cities founded on Grassland. At population 3 or higher, the City tile also yields +1 [ICON_FOOD] Food." />
+		</Update>
+		<Update>
+			<Where Tag="TXT_KEY_BELIEF_GODDESS_LOVE" />
+			<Set Text="+1 [ICON_HAPPINESS_1] Happiness from cities with population of 4+ and +2 [ICON_CULTURE] Culture from Circuses" />
+		</Update>
+		<Update>
+			<Where Tag="TXT_KEY_BELIEF_GODDESS_STRATEGY" />
+			<Set Text="+1 [ICON_HAPPINESS_1] Happiness from Walls, Castles, Arsenals, and Military Bases" />
+		</Update>
 	</Language_en_US>
 </GameData>

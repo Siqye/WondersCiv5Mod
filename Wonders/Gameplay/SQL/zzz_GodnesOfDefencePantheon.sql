@@ -1,0 +1,36 @@
+UPDATE Beliefs
+SET CityRangeStrikeModifier = 0
+WHERE Type = 'BELIEF_GODDESS_STRATEGY';
+
+DELETE FROM Belief_BuildingClassYieldChanges WHERE BeliefType = 'BELIEF_GODDESS_STRATEGY';
+DELETE FROM Belief_BuildingClassHappiness WHERE BeliefType = 'BELIEF_GODDESS_STRATEGY';
+DELETE FROM Belief_ImprovementYieldChanges WHERE BeliefType = 'BELIEF_GODDESS_STRATEGY';
+DELETE FROM Belief_ResourceYieldChanges WHERE BeliefType = 'BELIEF_GODDESS_STRATEGY';
+DELETE FROM Belief_TerrainYieldChanges WHERE BeliefType = 'BELIEF_GODDESS_STRATEGY';
+DELETE FROM Belief_FeatureYieldChanges WHERE BeliefType = 'BELIEF_GODDESS_STRATEGY';
+DELETE FROM Belief_YieldChangePerXForeignFollowers WHERE BeliefType = 'BELIEF_GODDESS_STRATEGY';
+DELETE FROM Belief_YieldChangeTradeRoute WHERE BeliefType = 'BELIEF_GODDESS_STRATEGY';
+
+
+
+INSERT INTO Belief_BuildingClassYieldChanges
+(BeliefType, BuildingClassType, YieldType, YieldChange)
+
+VALUES
+('BELIEF_GODDESS_STRATEGY', 'BUILDINGCLASS_WALLS', 'YIELD_FAITH', 2),
+('BELIEF_GODDESS_STRATEGY', 'BUILDINGCLASS_WALLS', 'YIELD_CULTURE', 1);
+
+INSERT INTO Belief_BuildingClassHappiness
+(BeliefType, BuildingClassType, Happiness)
+
+VALUES
+('BELIEF_GODDESS_STRATEGY', 'BUILDINGCLASS_WALLS', 1);
+
+INSERT INTO Belief_BuildingClassHappiness
+(BeliefType, BuildingClassType, Happiness)
+
+VALUES
+('BELIEF_GODDESS_STRATEGY', 'BUILDINGCLASS_WALLS', 1),
+('BELIEF_GODDESS_STRATEGY', 'BUILDINGCLASS_CASTLE', 1),
+('BELIEF_GODDESS_STRATEGY', 'BUILDINGCLASS_ARSENAL', 1),
+('BELIEF_GODDESS_STRATEGY', 'BUILDINGCLASS_MILITARY_BASE', 1);
