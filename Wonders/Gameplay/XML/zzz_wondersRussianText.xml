@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <GameData>
+	<Language_en_US>
+		<Update>
+			<Where Tag="TXT_KEY_BELIEF_GOD_SEA" />
+			<Set Text="+1 [ICON_PRODUCTION] Production from Fishing Boats and +1 [ICON_FOOD] Food from Pearls." />
+		</Update>
+	</Language_en_US>
 	<Language_ru_RU>
 		<Update>
 			<Where Tag="TXT_KEY_BUILDING_CARAVANSARY_HELP" />
@@ -8,6 +14,10 @@
 		<Update>
 			<Where Tag="TXT_KEY_BELIEF_GODDESS_STRATEGY" />
 			<Set Text="+1 [ICON_HAPPINESS_1] счастья и +3 [ICON_GOLD] золота за каждое оборонительное сооружение в городе." />
+		</Update>
+		<Update>
+			<Where Tag="TXT_KEY_BELIEF_GOD_SEA" />
+			<Set Text="+1 [ICON_PRODUCTION] производства от рыбацких лодок и +1 [ICON_FOOD] пищи с жемчуга." />
 		</Update>
 	</Language_ru_RU>
 </GameData>
