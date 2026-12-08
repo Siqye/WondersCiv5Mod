@@ -3,7 +3,7 @@
 	<Language_RU_RU>
 		<Update>
 			<Where Tag="TXT_KEY_POLICY_WARRIOR_CODE_HELP" />
-			<Set Text="[COLOR_POSITIVE_TEXT]Кодекс чести[ENDCOLOR][NEWLINE]Дает +5% [ICON_PRODUCTION] к производству подразделений ближнего боя." />
+			<Set Text="[COLOR_POSITIVE_TEXT]Кодекс чести[ENDCOLOR][NEWLINE]Дает +5% [ICON_PRODUCTION] к производству подразделений ближнего боя. При принятии политики у [ICON_CAPITAL] столицы появляются копейщик и лучник." />
 		</Update>
 	</Language_RU_RU>
 </GameData>

@@ -3,7 +3,7 @@
 	<Language_en_US>
 		<Update>
 			<Where Tag="TXT_KEY_POLICY_WARRIOR_CODE_HELP" />
-			<Set Text="[COLOR_POSITIVE_TEXT]Warrior Code[ENDCOLOR][NEWLINE]+5% [ICON_PRODUCTION] Production when training Melee units." />
+			<Set Text="[COLOR_POSITIVE_TEXT]Warrior Code[ENDCOLOR][NEWLINE]+5% [ICON_PRODUCTION] Production when training Melee units. A Spearman and an Archer appear near the [ICON_CAPITAL] Capital when this policy is adopted." />
 		</Update>
 	</Language_en_US>
 </GameData>

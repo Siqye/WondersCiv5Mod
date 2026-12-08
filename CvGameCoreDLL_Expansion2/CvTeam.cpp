@@ -994,6 +994,14 @@ bool CvTeam::canDeclareWar(TeamTypes eTeam) const
 		return false;
 	}
 
+	// Prevent immediate renewed wars against city-states after making peace.
+	if(GET_TEAM(eTeam).isMinorCiv())
+	{
+		const int iPeaceTurn = GetTurnMadePeaceTreatyWithTeam(eTeam);
+		if(iPeaceTurn >= 0 && GC.getGame().getElapsedGameTurns() - iPeaceTurn < 2)
+			return false;
+	}
+
 	if(!canChangeWarPeace(eTeam))
 	{
 		return false;
@@ -1112,6 +1120,16 @@ void CvTeam::DoDeclareWar(TeamTypes eTeam, bool bDefensivePact, bool bMinorAllyP
 
 	setAtWar(eTeam, true);
 	GET_TEAM(eTeam).setAtWar(GetID(), true);
+
+	// Lock both sides into war with a city-state for the next two turns.
+	if(GET_TEAM(eTeam).isMinorCiv())
+	{
+		const int iWarLock = 3; // The counter decreases at the start of each turn.
+		if(GetNumTurnsLockedIntoWar(eTeam) < iWarLock)
+			SetNumTurnsLockedIntoWar(eTeam, iWarLock);
+		if(GET_TEAM(eTeam).GetNumTurnsLockedIntoWar(GetID()) < iWarLock)
+			GET_TEAM(eTeam).SetNumTurnsLockedIntoWar(GetID(), iWarLock);
+	}
 
 	ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
 	if (pkScriptSystem)

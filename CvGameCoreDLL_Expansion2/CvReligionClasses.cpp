@@ -830,11 +830,7 @@ void CvGameReligions::FoundReligion(PlayerTypes ePlayer, ReligionTypes eReligion
 	CvPlayer& kPlayer = GET_PLAYER(ePlayer);
 
 	CvReligion kReligion(eReligion, ePlayer, pkHolyCity, false);
-
-	// Copy over belief from your pantheon
 	BeliefTypes eBelief = GC.getGame().GetGameReligions()->GetBeliefInPantheon(kPlayer.GetID());
-	if(eBelief != NO_BELIEF)
-		kReligion.m_Beliefs.AddBelief(eBelief);
 
 	kReligion.m_Beliefs.AddBelief(eBelief1);
 	kReligion.m_Beliefs.AddBelief(eBelief2);
@@ -976,7 +972,7 @@ CvGameReligions::FOUNDING_RESULT CvGameReligions::CanFoundReligion(PlayerTypes e
 
 	CvReligion kReligion(eReligion, ePlayer, pkHolyCity, false);
 
-	// Copy over belief from your pantheon
+	// Include the pantheon for belief conflict validation; it is not kept after founding.
 	BeliefTypes eBelief = GC.getGame().GetGameReligions()->GetBeliefInPantheon(kPlayer.GetID());
 	if(eBelief != NO_BELIEF)
 		kReligion.m_Beliefs.AddBelief(eBelief);

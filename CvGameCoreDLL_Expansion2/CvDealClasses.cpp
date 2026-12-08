@@ -619,6 +619,14 @@ bool CvDeal::IsPossibleToTradeItem(PlayerTypes ePlayer, PlayerTypes eToPlayer, T
 		if(!pToTeam->isAtWar(eFromTeam))
 			return false;
 
+		// A war against a city-state cannot be ended during its first two turns.
+		if(pFromTeam->isMinorCiv() || pToTeam->isMinorCiv())
+		{
+			if(pFromTeam->GetNumTurnsLockedIntoWar(eToTeam) > 0 ||
+				pToTeam->GetNumTurnsLockedIntoWar(eFromTeam) > 0)
+				return false;
+		}
+
 		ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
 		if (pkScriptSystem)
 		{

@@ -8,5 +8,11 @@ WHERE PolicyType = 'POLICY_WARRIOR_CODE'
   AND UnitClassType = 'UNITCLASS_GREAT_GENERAL';
 
 UPDATE Policies
-SET IncludesOneShotFreeUnits = 0
+SET IncludesOneShotFreeUnits = 1
 WHERE Type = 'POLICY_WARRIOR_CODE';
+
+INSERT OR REPLACE INTO Policy_FreeUnitClasses (PolicyType, UnitClassType, Count)
+VALUES ('POLICY_WARRIOR_CODE', 'UNITCLASS_SPEARMAN', 1);
+
+INSERT OR REPLACE INTO Policy_FreeUnitClasses (PolicyType, UnitClassType, Count)
+VALUES ('POLICY_WARRIOR_CODE', 'UNITCLASS_ARCHER', 1);
