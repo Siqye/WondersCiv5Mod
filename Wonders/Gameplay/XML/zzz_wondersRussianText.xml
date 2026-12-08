@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<Language_ru_RU>
+		<Update>
+			<Where Tag="TXT_KEY_BUILDING_CARAVANSARY_HELP" />
+			<Set Text="Увеличивает дальность сухопутных торговых путей на 50%, а доход от них — на 2 [ICON_GOLD] золота. Каждый источник [ICON_RES_BISON] бизонов, обрабатываемый этим городом, приносит +1 [ICON_PRODUCTION] производства." />
+		</Update>
+		<Update>
+			<Where Tag="TXT_KEY_BELIEF_GODDESS_STRATEGY" />
+			<Set Text="+1 [ICON_HAPPINESS_1] счастья и +3 [ICON_GOLD] золота за каждое оборонительное сооружение в городе." />
+		</Update>
+	</Language_ru_RU>
+</GameData>

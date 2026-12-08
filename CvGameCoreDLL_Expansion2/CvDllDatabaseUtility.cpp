@@ -32,6 +32,9 @@
 
 #include <CvLocalization.h>
 #include <CvGameDatabase.h>
+#include <fstream>
+#include <sstream>
+#include <vector>
 // include this after all other headers
 #include "LintFree.h"
 
@@ -39,6 +42,147 @@
 #define GAMEPLAYXML_PATH "Gameplay\\XML\\"
 
 
+// DLC packages do not execute .modinfo <UpdateDatabase> actions. Load SQL files
+// next to this DLL so modinfo database changes can run in a DLC package.
+static bool ExecuteDlcGameplaySQLFiles(Database::Connection& db)
+{
+	HMODULE hModule = NULL;
+	LPCSTR pModuleAddress = reinterpret_cast<LPCSTR>(&ExecuteDlcGameplaySQLFiles);
+	if(!GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT, pModuleAddress, &hModule))
+		return true;
+
+	char szModulePath[MAX_PATH] = {0};
+	const DWORD dwPathLength = GetModuleFileNameA(hModule, szModulePath, MAX_PATH);
+	if(dwPathLength == 0 || dwPathLength >= MAX_PATH)
+		return true;
+
+	std::string strDirectory(szModulePath, dwPathLength);
+	const size_t uiLastSeparator = strDirectory.find_last_of("\\/");
+	if(uiLastSeparator == std::string::npos)
+		return true;
+	strDirectory.resize(uiLastSeparator);
+	strDirectory += "\\Gameplay\\SQL";
+
+	WIN32_FIND_DATAA kFindData;
+	const std::string strSearchPath = strDirectory + "\\*.sql";
+	HANDLE hFind = FindFirstFileA(strSearchPath.c_str(), &kFindData);
+	if(hFind == INVALID_HANDLE_VALUE)
+		return true;
+
+	std::vector<std::string> kFileNames;
+	do
+	{
+		if((kFindData.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) == 0)
+			kFileNames.push_back(kFindData.cFileName);
+	}
+	while(FindNextFileA(hFind, &kFindData));
+	FindClose(hFind);
+	std::sort(kFileNames.begin(), kFileNames.end());
+
+	bool bSuccess = true;
+	for(std::vector<std::string>::const_iterator it = kFileNames.begin(); it != kFileNames.end(); ++it)
+	{
+		const std::string strFilePath = strDirectory + "\\" + *it;
+		std::ifstream kFile(strFilePath.c_str(), std::ios::in | std::ios::binary);
+		if(!kFile)
+		{
+			const std::string strError = "Unable to read DLC SQL file: " + strFilePath;
+			db.LogError(strError.c_str());
+			bSuccess = false;
+			continue;
+		}
+
+		std::ostringstream kContents;
+		kContents << kFile.rdbuf();
+		const std::string strSQL = kContents.str();
+		if(!strSQL.empty() && !db.ExecuteMultiple(strSQL.c_str(), static_cast<int>(strSQL.size())))
+		{
+			const std::string strError = "Unable to execute DLC SQL file " + strFilePath + ": " + db.ErrorMessage();
+			db.LogError(strError.c_str());
+			bSuccess = false;
+		}
+	}
+
+	return bSuccess;
+}
+// Apply mod-style XML Update actions from the DLC after the base database loads.
+static bool ExecuteDlcGameplayXMLUpdates(Database::Connection& db)
+{
+	HMODULE hModule = NULL;
+	LPCSTR pModuleAddress = reinterpret_cast<LPCSTR>(&ExecuteDlcGameplayXMLUpdates);
+	if(!GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT, pModuleAddress, &hModule))
+		return true;
+
+	char szModulePath[MAX_PATH] = {0};
+	const DWORD dwPathLength = GetModuleFileNameA(hModule, szModulePath, MAX_PATH);
+	if(dwPathLength == 0 || dwPathLength >= MAX_PATH)
+		return true;
+
+	std::string strDirectory(szModulePath, dwPathLength);
+	const size_t uiLastSeparator = strDirectory.find_last_of("\\/");
+	if(uiLastSeparator == std::string::npos)
+		return true;
+	strDirectory.resize(uiLastSeparator);
+	strDirectory += "\\Gameplay\\XML";
+
+	WIN32_FIND_DATAA kFindData;
+	const std::string strSearchPath = strDirectory + "\\*.xml";
+	HANDLE hFind = FindFirstFileA(strSearchPath.c_str(), &kFindData);
+	if(hFind == INVALID_HANDLE_VALUE)
+		return true;
+
+	std::vector<std::string> kFileNames;
+	do
+	{
+		if((kFindData.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) == 0)
+			kFileNames.push_back(kFindData.cFileName);
+	}
+	while(FindNextFileA(hFind, &kFindData));
+	FindClose(hFind);
+	std::sort(kFileNames.begin(), kFileNames.end());
+
+	bool bSuccess = true;
+	for(std::vector<std::string>::const_iterator it = kFileNames.begin(); it != kFileNames.end(); ++it)
+	{
+		const std::string strFilePath = strDirectory + "\\" + *it;
+		std::ifstream kFile(strFilePath.c_str(), std::ios::in | std::ios::binary);
+		if(!kFile)
+			continue;
+
+		std::ostringstream kContents;
+		kContents << kFile.rdbuf();
+		const std::string strContents = kContents.str();
+		if(strContents.find("<Update>") == std::string::npos ||
+		        strContents.find("<Language_") != std::string::npos ||
+		        strContents.find("<Table name=") != std::string::npos)
+			continue;
+
+		wchar_t wszFilePath[MAX_PATH] = {0};
+		if(MultiByteToWideChar(CP_ACP, 0, strFilePath.c_str(), -1, wszFilePath, MAX_PATH) == 0)
+		{
+			const std::string strError = "Unable to resolve DLC XML update path: " + strFilePath;
+			db.LogError(strError.c_str());
+			bSuccess = false;
+			continue;
+		}
+
+		Database::XMLSerializer kSerializer(db);
+		kSerializer.UseTransactions(false);
+		if(!kSerializer.Load(wszFilePath))
+		{
+			const std::string strError = "Unable to load DLC XML update " + strFilePath + ": " + kSerializer.ErrorMessage();
+			db.LogError(strError.c_str());
+			bSuccess = false;
+		}
+		else
+		{
+			const std::string strMessage = "Loaded DLC XML update: " + *it;
+			db.LogMessage(strMessage.c_str());
+		}
+	}
+
+	return bSuccess;
+}
 //Just a quick utility function to save from writing lots of verbose code.
 void InsertGameDefine(Database::Results& kInsertDefine, const char* szValue, int iValue)
 {
@@ -197,6 +341,7 @@ bool CvDllDatabaseUtility::PerformDatabasePostProcessing()
 	//Updates performed here are done AFTER the database has been built or read
 	//from cache.
 	Database::Connection* db = GC.GetGameDatabase();
+	bool bSuccess = true;
 
 	//Update Defines table from references in PostDefines table
 	db->BeginTransaction();
@@ -266,9 +411,14 @@ bool CvDllDatabaseUtility::PerformDatabasePostProcessing()
 		InsertGameDefine(kInsertDefine, "CITY_PLOTS_DIAMETER", CITY_PLOTS_DIAMETER);
 	}
 
+	// Apply modinfo-style SQL after package XML has loaded and before infos are cached.
+	bSuccess &= ExecuteDlcGameplaySQLFiles(*db);
+	// XMLSerializer supports the same Update/Where/Set operations used by modinfo XML.
+	bSuccess &= ExecuteDlcGameplayXMLUpdates(*db);
+
 	db->EndTransaction();
 
-	return true;
+	return bSuccess;
 }
 //------------------------------------------------------------------------------
 bool CvDllDatabaseUtility::PrefetchGameData()
