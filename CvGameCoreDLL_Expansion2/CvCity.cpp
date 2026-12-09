@@ -347,7 +347,10 @@ void CvCity::init(int iID, PlayerTypes eOwner, int iX, int iY, bool bBumpUnits, 
 	owningPlayer.UpdatePlots();
 
 	//SCRIPT call ' bool citiesDestroyFeatures(iX, iY);'
-	if(pPlot->getFeatureType() != NO_FEATURE && pPlot->getFeatureType() != FEATURE_OASIS)
+
+	FeatureTypes ePlotFeature = pPlot->getFeatureType();
+	bool bIsOasisOrFloodedPlain = ePlotFeature == FEATURE_OASIS || ePlotFeature == FEATURE_FLOOD_PLAINS;
+	if(pPlot->getFeatureType() != NO_FEATURE && !bIsOasisOrFloodedPlain)
 	{
 		pPlot->setFeatureType(NO_FEATURE);
 	}

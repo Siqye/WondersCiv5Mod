@@ -49,7 +49,7 @@ try {
 	$libs = @('CvWorldBuilderMap', 'CvGameCoreDLLUtil', 'CvLocalization', 'CvGameDatabase', 'FirePlace', 'ThirdPartyLibs\Lua51') |
 		ForEach-Object { "/LIBPATH:`"$root\$_\lib`"" }
 	$objs = Get-ChildItem $obj -Filter *.obj | ForEach-Object { $_.FullName }
-	$dll = "$out\CvGameCoreDLL_Expansion2Win32Mod.dll"
+	$dll = "$out\CvGameCore_Expansion2.dll"
 	$la = @('/nologo', '/DLL', "/OUT:`"$dll`"", "/PDB:`"$out\CvGameCoreDLL_Expansion2Win32Mod.pdb`"", "/IMPLIB:`"$out\CvGameCoreDLL_Expansion2Win32Mod.lib`"", "/DEF:`"$srcDir\CvGameCoreDLL.def`"", '/DEBUG', '/SUBSYSTEM:WINDOWS', '/LARGEADDRESSAWARE', '/OPT:REF', '/OPT:ICF', '/MACHINE:X86', '/FIXED:NO') + $libs + ($objs | ForEach-Object { "`"$_`"" }) + @("`"$obj\CvGameCoreDLL.res`"", 'CvWorldBuilderMapWin32.lib', 'CvGameCoreDLLUtilWin32.lib', 'CvLocalizationWin32.lib', 'CvGameDatabaseWin32.lib', 'FireWorksWin32.lib', 'FLuaWin32.lib', 'lua51_Win32.lib', 'winmm.lib')
 	Set-Content "$obj\link.rsp" ($la -join "`r`n") -Encoding ASCII
 	& link.exe "@$obj\link.rsp"

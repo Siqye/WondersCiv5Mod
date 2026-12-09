@@ -7477,8 +7477,7 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay)
 	{
 		if(eYield == YIELD_FOOD)
 		{
-			TerrainTypes eCityTerrain = getTerrainType();
-			if(eCityTerrain == TERRAIN_DESERT && isRiver() && eCityTerrain != TERRAIN_HILL)
+			if(getFeatureType() == FEATURE_FLOOD_PLAINS)
 			{
 				iYield = 4;
 			}
@@ -10254,16 +10253,11 @@ int CvPlot::getYieldWithBuild(BuildTypes eBuild, YieldTypes eYield, bool bWithUp
 
 	if(bCity)
 	{
-		// mod check
-		CvString msg; msg.Format("MYMOD: reached");
-		FILogFile* pLog = LOGFILEMGR.GetLog("MyMod.log", FILogFile::kDontTimeStamp);
-		pLog->Msg(msg);
-
-		
 		// added to city
 		if(eYield == YIELD_FOOD)
 		{
-			if(getTerrainType() == TERRAIN_DESERT && isRiver())
+			//TerrainTypes eCityPlotTerrain = getTerrainType();
+			if(getFeatureType() == FEATURE_FLOOD_PLAINS)
 			{
 				iYield = 4;
 			}
