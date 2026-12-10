@@ -1,0 +1,8 @@
+DELETE FROM Belief_TerrainYieldChanges
+WHERE BeliefType = 'BELIEF_DANCE_OF_THE_AURORA';
+
+INSERT INTO Belief_TerrainYieldChanges
+(BeliefType, TerrainType, YieldType, Yield)
+VALUES
+('BELIEF_DANCE_OF_THE_AURORA', 'TERRAIN_TUNDRA', 'YIELD_PRODUCTION', 1),
+('BELIEF_DANCE_OF_THE_AURORA', 'TERRAIN_TUNDRA', 'YIELD_FAITH', 1);

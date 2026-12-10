@@ -45,5 +45,9 @@
 			<Where Tag="TXT_KEY_BELIEF_ANCESTOR_WORSHIP" />
 			<Set Text="+1 [ICON_CULTURE] Culture, +1 [ICON_HAPPINESS_1] Happiness, and +2 [ICON_GOLD] Gold from Shrines" />
 		</Update>
+		<Update>
+			<Where Tag="TXT_KEY_BELIEF_DANCE_OF_THE_AURORA" />
+			<Set Text="+1 [ICON_PRODUCTION] Production and +1 [ICON_PEACE] Faith from Tundra tiles" />
+		</Update>
 	</Language_en_US>
 </GameData>
