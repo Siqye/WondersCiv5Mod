@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<Language_RU_RU>
+		<Update>
+			<Where Tag="TXT_KEY_POLICY_OLIGARCHY_HELP" />
+			<Set Text="[COLOR_POSITIVE_TEXT]Олигархия[ENDCOLOR][NEWLINE]Гарнизонные юниты не требуют содержания, города с гарнизоном получают +50% к [ICON_RANGE_STRENGTH] дистанционной боевой мощи, а [ICON_CAPITAL] столица получает +1 к [ICON_FOOD] пище и +1 к [ICON_PRODUCTION] производству." />
+		</Update>
+	</Language_RU_RU>
+</GameData>

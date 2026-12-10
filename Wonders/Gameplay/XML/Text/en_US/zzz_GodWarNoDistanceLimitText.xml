@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<Language_en_US>
+		<Update>
+			<Where Tag="TXT_KEY_BELIEF_GOD_WAR" />
+			<Set Text="Gain [ICON_PEACE] Faith from victories against enemy units, regardless of their distance from your cities." />
+		</Update>
+	</Language_en_US>
+</GameData>

@@ -1924,7 +1924,8 @@ int CvGameReligions::GetBeliefYieldForKill(YieldTypes eYield, int iX, int iY, Pl
 				if (eSecondaryPantheon != NO_BELIEF)
 				{
 					iMultiplier = GC.GetGameBeliefs()->GetEntry(eSecondaryPantheon)->GetFaithFromKills();
-					if(iMultiplier > 0 && iDistance <= GC.GetGameBeliefs()->GetEntry(eSecondaryPantheon)->GetMaxDistance())
+					const int iMaxDistance = GC.GetGameBeliefs()->GetEntry(eSecondaryPantheon)->GetMaxDistance();
+					if(iMultiplier > 0 && (iMaxDistance == 0 || iDistance <= iMaxDistance))
 					{
 						// Just looking for one city providing this
 						iRtnValue = iMultiplier;
@@ -5482,7 +5483,10 @@ int CvReligionAI::ScoreBeliefForPlayer(CvBeliefEntry* pEntry)
 	//------------------------------
 	if(pEntry->GetFaithFromKills() > 0)
 	{
-		int iTemp = pEntry->GetFaithFromKills() * pEntry->GetMaxDistance() * iFlavorOffense / 100;
+		int iFaithKillDistance = pEntry->GetMaxDistance();
+		if(iFaithKillDistance == 0)
+			iFaithKillDistance = 4;
+		int iTemp = pEntry->GetFaithFromKills() * iFaithKillDistance * iFlavorOffense / 100;
 		if (m_pPlayer->GetDiplomacyAI()->IsGoingForWorldConquest())
 		{
 			iTemp *= 2;

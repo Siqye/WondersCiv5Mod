@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<Language_en_US>
+		<Update>
+			<Where Tag="TXT_KEY_TRAIT_SEVEN_CITIES" />
+			<Set Text="[ICON_GOLD] Gold bonus for discovering a Natural Wonder (100 [ICON_GOLD] if first to discover). +2 [ICON_FOOD] Food, +2 [ICON_GOLD] Gold, and +2 [ICON_CULTURE] Culture from all Natural Wonders." />
+		</Update>
+	</Language_en_US>
+</GameData>

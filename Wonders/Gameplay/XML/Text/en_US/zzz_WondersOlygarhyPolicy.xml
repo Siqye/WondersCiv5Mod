@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<Language_en_US>
+		<Update>
+			<Where Tag="TXT_KEY_POLICY_OLIGARCHY_HELP" />
+			<Set Text="[COLOR_POSITIVE_TEXT]Oligarchy[ENDCOLOR][NEWLINE]Garrisoned units cost no maintenance, cities with a garrison gain +50% [ICON_RANGE_STRENGTH] Ranged Combat Strength, and the [ICON_CAPITAL] Capital gains +1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production." />
+		</Update>
+	</Language_en_US>
+</GameData>

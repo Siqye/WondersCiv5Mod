@@ -7477,14 +7477,7 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay)
 	{
 		if(eYield == YIELD_FOOD)
 		{
-			if(getFeatureType() == FEATURE_FLOOD_PLAINS)
-			{
-				iYield = 4;
-			}
-			else
-			{
-				iYield += 2;
-			}
+			iYield += 2;
 		}
 		else if(eYield == YIELD_PRODUCTION)
 		{
@@ -10253,18 +10246,9 @@ int CvPlot::getYieldWithBuild(BuildTypes eBuild, YieldTypes eYield, bool bWithUp
 
 	if(bCity)
 	{
-		// added to city
 		if(eYield == YIELD_FOOD)
 		{
-			//TerrainTypes eCityPlotTerrain = getTerrainType();
-			if(getFeatureType() == FEATURE_FLOOD_PLAINS)
-			{
-				iYield = 4;
-			}
-			else
-			{
-				iYield += 2;
-			}
+			iYield += 2;	
 		}
 		else if(eYield == YIELD_PRODUCTION)
 		{

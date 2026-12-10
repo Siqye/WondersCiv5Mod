@@ -33,5 +33,9 @@
 			<Where Tag="TXT_KEY_BELIEF_GODDESS_STRATEGY" />
 			<Set Text="+1 к [ICON_HAPPINESS_1] настроению от стен, замков, арсеналов и военных баз" />
 		</Update>
-		</Language_RU_RU>
+		<Update>
+			<Where Tag="TXT_KEY_BELIEF_GOD_OF_THE_SUN" />
+			<Set Text="+1 к [ICON_FOOD] пище от бананов, цитрусовых, какао и пшеницы" />
+		</Update>
+	</Language_RU_RU>
 </GameData>

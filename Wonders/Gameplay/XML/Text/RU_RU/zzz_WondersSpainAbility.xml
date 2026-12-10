@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<Language_RU_RU>
+		<Update>
+			<Where Tag="TXT_KEY_TRAIT_SEVEN_CITIES" />
+			<Set Text="Бонус [ICON_GOLD] золота за открытие чуда природы (100 [ICON_GOLD] за первооткрытие). +2 к [ICON_FOOD] пище, +2 к [ICON_GOLD] золоту и +2 к [ICON_CULTURE] культуре от всех чудес природы." />
+		</Update>
+	</Language_RU_RU>
+</GameData>

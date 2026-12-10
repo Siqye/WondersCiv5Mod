@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<Language_RU_RU>
+		<Update>
+			<Where Tag="TXT_KEY_BELIEF_GOD_WAR" />
+			<Set Text="Получайте [ICON_PEACE] веру за победы в бою с вражескими отрядами на любом расстоянии от ваших городов." />
+		</Update>
+	</Language_RU_RU>
+</GameData>
