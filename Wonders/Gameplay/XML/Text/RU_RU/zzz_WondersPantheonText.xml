@@ -45,5 +45,9 @@
 			<Where Tag="TXT_KEY_BELIEF_ONE_WITH_NATURE" />
 			<Set Text="+4 к [ICON_PEACE] вере и +1 к [ICON_CULTURE] культура от чудес природы" />
 		</Update>
+		<Update>
+			<Where Tag="TXT_KEY_BELIEF_ANCESTOR_WORSHIP" />
+			<Set Text="+1 к [ICON_CULTURE] культуре, +1 к [ICON_HAPPINESS_1] настроению и +2 к [ICON_GOLD] золоту от святилищ" />
+		</Update>
 	</Language_RU_RU>
 </GameData>

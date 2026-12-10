@@ -41,5 +41,9 @@
 			<Where Tag="TXT_KEY_BELIEF_ONE_WITH_NATURE" />
 			<Set Text="+4 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture From natural wonders" />
 		</Update>
+		<Update>
+			<Where Tag="TXT_KEY_BELIEF_ANCESTOR_WORSHIP" />
+			<Set Text="+1 [ICON_CULTURE] Culture, +1 [ICON_HAPPINESS_1] Happiness, and +2 [ICON_GOLD] Gold from Shrines" />
+		</Update>
 	</Language_en_US>
 </GameData>
