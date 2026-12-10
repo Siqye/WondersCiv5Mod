@@ -33,5 +33,9 @@
 			<Where Tag="TXT_KEY_BELIEF_GOD_OF_THE_SUN" />
 			<Set Text="+1 [ICON_FOOD] Food from Bananas, Citrus, Cocoa, and Wheat resources" />
 		</Update>
+		<Update>
+			<Where Tag="TXT_KEY_BELIEF_STONE_CIRCLES" />
+			<Set Text="+2 [ICON_PEACE] Faith from Quarries, +1 [ICON_GOLD] Gold from Stone Works, and +1 [ICON_GOLD] Gold from Stone resources" />
+		</Update>
 	</Language_en_US>
 </GameData>

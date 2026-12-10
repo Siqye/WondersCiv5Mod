@@ -37,5 +37,9 @@
 			<Where Tag="TXT_KEY_BELIEF_GOD_OF_THE_SUN" />
 			<Set Text="+1 к [ICON_FOOD] пище от бананов, цитрусовых, какао и пшеницы" />
 		</Update>
+		<Update>
+			<Where Tag="TXT_KEY_BELIEF_STONE_CIRCLES" />
+			<Set Text="+2 к [ICON_PEACE] вере от каменоломен (улучшение), +1 к [ICON_GOLD] золоту от каменоломни (здание) и +1 к [ICON_GOLD] золоту от камня" />
+		</Update>
 	</Language_RU_RU>
 </GameData>
