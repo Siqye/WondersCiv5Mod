@@ -41,5 +41,9 @@
 			<Where Tag="TXT_KEY_BELIEF_STONE_CIRCLES" />
 			<Set Text="+2 к [ICON_PEACE] вере от каменоломен (улучшение), +1 к [ICON_GOLD] золоту от каменоломни (здание) и +1 к [ICON_GOLD] золоту от камня" />
 		</Update>
+		<Update>
+			<Where Tag="TXT_KEY_BELIEF_ONE_WITH_NATURE" />
+			<Set Text="+4 к [ICON_PEACE] вере и +1 к [ICON_CULTURE] культура от чудес природы" />
+		</Update>
 	</Language_RU_RU>
 </GameData>
