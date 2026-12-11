@@ -11225,7 +11225,7 @@ int CvPlayer::GetUnhappinessFromCityForUI(CvCity* pCity) const
 	}
 
 	// Occupied?
-	if(pCity->IsOccupied() && !pCity->IsIgnoreCityForHappiness())
+	if(pCity->IsOccupied() && !pCity->IsNoOccupiedUnhappiness() && !pCity->IsIgnoreCityForHappiness())
 	{
 		iNumCitiesUnhappinessTimes100 += (100 * /*5*/ GC.getUNHAPPINESS_PER_CAPTURED_CITY());
 		iPopulationUnhappinessTimes100 += int(iPopulation* /*1.34f*/ GC.getUNHAPPINESS_PER_OCCUPIED_POPULATION());

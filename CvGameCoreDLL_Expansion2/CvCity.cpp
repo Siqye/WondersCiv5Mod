@@ -8026,6 +8026,10 @@ void CvCity::ChangeEspionageModifier(int iChange)
 bool CvCity::IsNoOccupiedUnhappiness() const
 {
 	VALIDATE_OBJECT
+	static const PolicyTypes eMilitaryTradition = (PolicyTypes)GC.getInfoTypeForString("POLICY_MILITARY_TRADITION", true);
+	if(eMilitaryTradition != NO_POLICY && GET_PLAYER(getOwner()).GetPlayerPolicies()->HasPolicy(eMilitaryTradition))
+		return true;
+
 	return GetNoOccupiedUnhappinessCount() > 0;
 }
 

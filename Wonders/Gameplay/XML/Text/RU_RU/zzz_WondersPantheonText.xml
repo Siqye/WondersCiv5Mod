@@ -50,7 +50,7 @@
 			<Set Text="+1 к [ICON_CULTURE] культуре, +1 к [ICON_HAPPINESS_1] настроению и +2 к [ICON_GOLD] золоту от святилищ" />
 		</Update>
 		<Update>
-			<Where Tag="TXT_KEY_BELIEF_DANCE_OF_THE_AURORA" />
+			<Where Tag="TXT_KEY_BELIEF_DANCE_AURORA" />
 			<Set Text="+1 к [ICON_PRODUCTION] производству и +1 к [ICON_PEACE] вере от клеток тундры" />
 		</Update>
 	</Language_RU_RU>

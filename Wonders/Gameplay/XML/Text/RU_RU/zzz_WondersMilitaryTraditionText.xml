@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<Language_RU_RU>
+		<Update>
+			<Where Tag="TXT_KEY_POLICY_MILITARY_TRADITION_HELP" />
+			<Set Text="[COLOR_POSITIVE_TEXT]Воинские традиции[ENDCOLOR][NEWLINE]Подразделения получают в бою на 50% больше опыта. Оккупированные города дают столько же [ICON_HAPPINESS_1] недовольства, сколько обычные города." />
+		</Update>
+	</Language_RU_RU>
+</GameData>
