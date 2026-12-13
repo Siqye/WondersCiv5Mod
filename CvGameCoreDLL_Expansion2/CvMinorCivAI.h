@@ -176,6 +176,7 @@ public:
 	void DoPickInitialItems();
 
 	CvPlayer* GetPlayer();
+	const CvPlayer* GetPlayer() const;
 
 	MinorCivTypes GetMinorCivType() const;
 

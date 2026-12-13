@@ -1870,6 +1870,11 @@ CvPlayer* CvMinorCivAI::GetPlayer()
 	return m_pPlayer;
 }
 
+const CvPlayer* CvMinorCivAI::GetPlayer() const
+{
+	return m_pPlayer;
+}
+
 /// Returns the MinorCivType this Minor is playing as (e.g. Scotland, Switzerland, etc.)
 MinorCivTypes CvMinorCivAI::GetMinorCivType() const
 {

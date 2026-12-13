@@ -11,6 +11,7 @@
 #include "CvGameCoreUtils.h" 
 #include "CvInfosSerializationHelper.h" 
 #include "CvCitySpecializationAI.h"
+#include "CvMinorCivAI.h"
 
 #include "CvBarbarians.h"
 
