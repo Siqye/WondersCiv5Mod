@@ -5559,6 +5559,17 @@ bool CvPlayer::canReceiveGoody(CvPlot* pPlot, GoodyTypes eGoody, CvUnit* pUnit) 
 	CvAssertMsg(bResult, "Cannot find goody info.");
 	kGoodyInfo.CacheResult(kResult);
 
+	// Culture and faith rewards unlock after the opening turns.
+	if(kGoodyInfo.getCulture() > 0 && GC.getGame().getElapsedGameTurns() < 10)
+	{
+		return false;
+	}
+	if((kGoodyInfo.getFaith() > 0 || kGoodyInfo.isPantheonFaith() || kGoodyInfo.getProphetPercent() > 0)
+		&& GC.getGame().getElapsedGameTurns() < 20)
+	{
+		return false;
+	}
+
 	if(!CvGoodyHuts::IsCanPlayerReceiveGoody(GetID(), eGoody))
 	{
 		return false;
@@ -6046,6 +6057,11 @@ void CvPlayer::receiveGoody(CvPlot* pPlot, GoodyTypes eGoody, CvUnit* pUnit)
 
 	if(iRange > 0)
 	{
+		iRange = 8;
+	}
+
+	if(iRange > 0)
+	{
 		iOffset = kGoodyInfo.getMapOffset();
 
 		if(iOffset > 0)
@@ -6101,10 +6117,7 @@ void CvPlayer::receiveGoody(CvPlot* pPlot, GoodyTypes eGoody, CvUnit* pUnit)
 				{
 					if(plotDistance(pBestPlot->getX(), pBestPlot->getY(), pLoopPlot->getX(), pLoopPlot->getY()) <= iRange)
 					{
-						if(GC.getGame().getJonRandNum(100, "Goody Map") < kGoodyInfo.getMapProb())
-						{
-							pLoopPlot->setRevealed(getTeam(), true);
-						}
+								 pLoopPlot->setRevealed(getTeam(), true);
 					}
 				}
 			}
@@ -6322,19 +6335,8 @@ void CvPlayer::receiveGoody(CvPlot* pPlot, GoodyTypes eGoody, CvUnit* pUnit)
 
 		CvAssertMsg(eBestTech != NO_TECH, "BestTech is not assigned a valid value");
 
-		ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
-		if (pkScriptSystem) 
-		{
-			CvLuaArgsHandle args;
-			args->Push(GetID());
-			args->Push(eBestTech);
-
-			bool bScriptResult;
-			LuaSupport::CallHook(pkScriptSystem, "GoodyHutTechResearched", args.get(), bScriptResult);
-		}
-
-		GET_TEAM(getTeam()).setHasTech(eBestTech, true, GetID(), true, true);
-		GET_TEAM(getTeam()).GetTeamTechs()->SetNoTradeTech(eBestTech, true);
+		// Grant science toward the eligible technology instead of granting it outright.
+		GET_TEAM(getTeam()).GetTeamTechs()->ChangeResearchProgress(eBestTech, 50, GetID());
 	}
 
 	// Units
