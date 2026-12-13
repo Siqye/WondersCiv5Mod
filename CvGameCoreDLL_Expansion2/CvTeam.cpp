@@ -1,5 +1,5 @@
 /*	-------------------------------------------------------------------------------------------------------
-	© 1991-2012 Take-Two Interactive Software and its subsidiaries.  Developed by Firaxis Games.  
+	ï¿½ 1991-2012 Take-Two Interactive Software and its subsidiaries.  Developed by Firaxis Games.  
 	Sid Meier's Civilization V, Civ, Civilization, 2K Games, Firaxis Games, Take-Two Interactive Software 
 	and their respective logos are all trademarks of Take-Two interactive Software, Inc.  
 	All other marks and trademarks are the property of their respective owners.  
@@ -5126,7 +5126,26 @@ void CvTeam::setHasTech(TechTypes eIndex, bool bNewValue, PlayerTypes ePlayer, b
 		else
 		{
 			GetTeamTechs()->SetHasTech(eIndex, bNewValue);
+			if (bNewValue && (strcmp(pkTechInfo->GetType(), "TECH_POTTERY") == 0 || strcmp(pkTechInfo->GetType(), "TECH_PHILOSOPHY") == 0))
+			{
+				const BuildingTypes eRewardBuilding = (BuildingTypes)GC.getInfoTypeForString(
+					(strcmp(pkTechInfo->GetType(), "TECH_POTTERY") == 0) ? "BUILDING_SHRINE" : "BUILDING_TEMPLE", true);
+				if (eRewardBuilding != NO_BUILDING)
+				{
+					for (int iPlayerLoop = 0; iPlayerLoop < MAX_PLAYERS; iPlayerLoop++)
+					{
+						CvPlayerAI& kLoopPlayer = GET_PLAYER((PlayerTypes)iPlayerLoop);
+						if (!kLoopPlayer.isAlive() || kLoopPlayer.getTeam() != GetID() ||
+							strcmp(kLoopPlayer.getCivilizationTypeKey(), "CIVILIZATION_BYZANTIUM") != 0)
+							continue;
 
+						CvCity* pCapital = kLoopPlayer.getCapitalCity();
+						if (pCapital && pCapital->GetCityBuildings()->GetNumRealBuilding(eRewardBuilding) == 0 &&
+							pCapital->GetCityBuildings()->GetNumFreeBuilding(eRewardBuilding) == 0)
+							pCapital->GetCityBuildings()->SetNumFreeBuilding(eRewardBuilding, 1);
+					}
+				}
+			}
 			// Tech progress affects city strength, so update
 			CvCity* pLoopCity;
 			int iLoop;

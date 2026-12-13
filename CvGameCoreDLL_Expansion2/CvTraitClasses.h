@@ -1,5 +1,5 @@
 /*	-------------------------------------------------------------------------------------------------------
-	© 1991-2012 Take-Two Interactive Software and its subsidiaries.  Developed by Firaxis Games.  
+	ï¿½ 1991-2012 Take-Two Interactive Software and its subsidiaries.  Developed by Firaxis Games.  
 	Sid Meier's Civilization V, Civ, Civilization, 2K Games, Firaxis Games, Take-Two Interactive Software 
 	and their respective logos are all trademarks of Take-Two interactive Software, Inc.  
 	All other marks and trademarks are the property of their respective owners.  
@@ -65,6 +65,7 @@ public:
 	int GetCityUnhappinessModifier() const;
 	int GetPopulationUnhappinessModifier() const;
 	int GetCityStateBonusModifier() const;
+	bool IsCityStateAllyBonusOnSeaTrade() const;
 	int GetCityStateFriendshipModifier() const;
 	int GetCityStateCombatModifier() const;
 	int GetLandBarbarianConversionPercent() const;
@@ -196,6 +197,7 @@ protected:
 	int m_iCityUnhappinessModifier;
 	int m_iPopulationUnhappinessModifier;
 	int m_iCityStateBonusModifier;
+	bool m_bCityStateAllyBonusOnSeaTrade;
 	int m_iCityStateFriendshipModifier;
 	int m_iCityStateCombatModifier;
 	int m_iLandBarbarianConversionPercent;
@@ -417,6 +419,7 @@ public:
 	{
 		return m_iCityStateBonusModifier;
 	};
+	bool IsCityStateAllyBonusOnSeaTrade() const { return m_bCityStateAllyBonusOnSeaTrade; }
 	int GetCityStateFriendshipModifier() const
 	{
 		return m_iCityStateFriendshipModifier;
@@ -831,6 +834,7 @@ private:
 	int m_iCityUnhappinessModifier;
 	int m_iPopulationUnhappinessModifier;
 	int m_iCityStateBonusModifier;
+	bool m_bCityStateAllyBonusOnSeaTrade;
 	int m_iCityStateFriendshipModifier;
 	int m_iCityStateCombatModifier;
 	int m_iLandBarbarianConversionPercent;

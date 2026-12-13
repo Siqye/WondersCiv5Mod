@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<Language_en_US>
+		<Update>
+			<Where Tag="TXT_KEY_TRAIT_EXTRA_BELIEF" />
+			<Set Text="Upon researching Pottery, your capital receives a free Shrine. Upon researching Philosophy, your capital receives a free Temple." />
+		</Update>
+	</Language_en_US>
+</GameData>
+

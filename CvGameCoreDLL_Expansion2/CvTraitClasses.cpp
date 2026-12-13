@@ -1,5 +1,5 @@
 /*	-------------------------------------------------------------------------------------------------------
-	© 1991-2012 Take-Two Interactive Software and its subsidiaries.  Developed by Firaxis Games.  
+	ï¿½ 1991-2012 Take-Two Interactive Software and its subsidiaries.  Developed by Firaxis Games.  
 	Sid Meier's Civilization V, Civ, Civilization, 2K Games, Firaxis Games, Take-Two Interactive Software 
 	and their respective logos are all trademarks of Take-Two interactive Software, Inc.  
 	All other marks and trademarks are the property of their respective owners.  
@@ -32,6 +32,7 @@ CvTraitEntry::CvTraitEntry() :
 	m_iCityUnhappinessModifier(0),
 	m_iPopulationUnhappinessModifier(0),
 	m_iCityStateBonusModifier(0),
+	m_bCityStateAllyBonusOnSeaTrade(false),
 	m_iCityStateFriendshipModifier(0),
 	m_iCityStateCombatModifier(0),
 	m_iLandBarbarianConversionPercent(0),
@@ -206,6 +207,10 @@ int CvTraitEntry::GetPopulationUnhappinessModifier() const
 int CvTraitEntry::GetCityStateBonusModifier() const
 {
 	return m_iCityStateBonusModifier;
+}
+bool CvTraitEntry::IsCityStateAllyBonusOnSeaTrade() const
+{
+	return m_bCityStateAllyBonusOnSeaTrade;
 }
 
 /// Accessor:: percent boost in value of city state bonuses
@@ -898,6 +903,7 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 	m_iCityUnhappinessModifier           	= kResults.GetInt("CityUnhappinessModifier");
 	m_iPopulationUnhappinessModifier    	= kResults.GetInt("PopulationUnhappinessModifier");
 	m_iCityStateBonusModifier               = kResults.GetInt("CityStateBonusModifier");
+	m_bCityStateAllyBonusOnSeaTrade         = kResults.GetBool("CityStateAllyBonusOnSeaTrade");
 	m_iCityStateFriendshipModifier          = kResults.GetInt("CityStateFriendshipModifier");
 	m_iCityStateCombatModifier				= kResults.GetInt("CityStateCombatModifier");
 	m_iLandBarbarianConversionPercent       = kResults.GetInt("LandBarbarianConversionPercent");
@@ -1367,6 +1373,7 @@ void CvPlayerTraits::InitPlayerTraits()
 			m_iCityUnhappinessModifier += trait->GetCityUnhappinessModifier();
 			m_iPopulationUnhappinessModifier += trait->GetPopulationUnhappinessModifier();
 			m_iCityStateBonusModifier += trait->GetCityStateBonusModifier();
+			m_bCityStateAllyBonusOnSeaTrade = m_bCityStateAllyBonusOnSeaTrade || trait->IsCityStateAllyBonusOnSeaTrade();
 			m_iCityStateFriendshipModifier += trait->GetCityStateFriendshipModifier();
 			m_iCityStateCombatModifier += trait->GetCityStateCombatModifier();
 			m_iLandBarbarianConversionPercent += trait->GetLandBarbarianConversionPercent();
@@ -1627,6 +1634,7 @@ void CvPlayerTraits::Reset()
 	m_iCityUnhappinessModifier = 0;
 	m_iPopulationUnhappinessModifier = 0;
 	m_iCityStateBonusModifier = 0;
+	m_bCityStateAllyBonusOnSeaTrade = false;
 	m_iCityStateFriendshipModifier = 0;
 	m_iCityStateCombatModifier = 0;
 	m_iLandBarbarianConversionPercent = 0;

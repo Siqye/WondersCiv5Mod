@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<Language_en_US>
+		<Update>
+			<Where Tag="TXT_KEY_TRAIT_PHOENICIAN_HERITAGE" />
+			<Set Text="A sea trade route to a City-State grants Carthage that City-State's full ally bonus, based on its type. The bonus lasts while the route is active." />
+		</Update>
+	</Language_en_US>
+</GameData>
+

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<Language_RU_RU>
+		<Update>
+			<Where Tag="TXT_KEY_TRAIT_EXTRA_BELIEF" />
+			<Set Text="При изучении Гончарного дела столица получает бесплатное святилище. При изучении Философии столица получает бесплатный храм." />
+		</Update>
+	</Language_RU_RU>
+</GameData>
+
+

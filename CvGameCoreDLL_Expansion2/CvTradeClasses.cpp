@@ -1,5 +1,5 @@
 /*	-------------------------------------------------------------------------------------------------------
-	© 1991-2012 Take-Two Interactive Software and its subsidiaries.  Developed by Firaxis Games.  
+	ï¿½ 1991-2012 Take-Two Interactive Software and its subsidiaries.  Developed by Firaxis Games.  
 	Sid Meier's Civilization V, Civ, Civilization, 2K Games, Firaxis Games, Take-Two Interactive Software 
 	and their respective logos are all trademarks of Take-Two interactive Software, Inc.  
 	All other marks and trademarks are the property of their respective owners.  
@@ -362,6 +362,14 @@ bool CvGameTrade::CreateTradeRoute(CvCity* pOriginCity, CvCity* pDestCity, Domai
 	m_aTradeConnections[iNewTradeRouteIndex].m_iCircuitsToComplete = iCircuitsToComplete;
 	m_aTradeConnections[iNewTradeRouteIndex].m_iTurnRouteComplete = (iTurnsPerCircuit * iCircuitsToComplete) + GC.getGame().getGameTurn();
 
+	if (eDomain == DOMAIN_SEA && GET_PLAYER(eOriginPlayer).GetPlayerTraits()->IsCityStateAllyBonusOnSeaTrade() &&
+		GET_PLAYER(eDestPlayer).isMinorCiv() && GET_PLAYER(eDestPlayer).isAlive() &&
+		!GET_PLAYER(eDestPlayer).GetMinorCivAI()->IsAllies(eOriginPlayer) &&
+		GC.getGame().GetGameTrade()->CountSeaTradeRoutesToPlayer(eOriginPlayer, eDestPlayer) == 1)
+	{
+		GET_PLAYER(eDestPlayer).GetMinorCivAI()->DoCarthageSeaTradeBonus(eOriginPlayer, true);
+	}
+
 	GET_PLAYER(eOriginPlayer).GetTrade()->UpdateTradeConnectionValues();
 	if (eDestPlayer != eOriginPlayer)
 	{
@@ -631,6 +639,32 @@ bool CvGameTrade::IsPlayerConnectedToPlayer (PlayerTypes eFirstPlayer, PlayerTyp
 }
 
 //	--------------------------------------------------------------------------------
+bool CvGameTrade::HasSeaTradeRouteToPlayer(PlayerTypes eOriginPlayer, PlayerTypes eDestPlayer)
+{
+	for (uint ui = 0; ui < m_aTradeConnections.size(); ui++)
+	{
+		const TradeConnection& kConnection = m_aTradeConnections[ui];
+		if (!IsTradeRouteIndexEmpty(ui) && kConnection.m_eOriginOwner == eOriginPlayer &&
+			kConnection.m_eDestOwner == eDestPlayer && kConnection.m_eDomain == DOMAIN_SEA)
+			return true;
+	}
+	return false;
+}
+
+//	--------------------------------------------------------------------------------
+int CvGameTrade::CountSeaTradeRoutesToPlayer(PlayerTypes eOriginPlayer, PlayerTypes eDestPlayer)
+{
+	int iCount = 0;
+	for (uint ui = 0; ui < m_aTradeConnections.size(); ui++)
+	{
+		const TradeConnection& kConnection = m_aTradeConnections[ui];
+		if (!IsTradeRouteIndexEmpty(ui) && kConnection.m_eOriginOwner == eOriginPlayer &&
+			kConnection.m_eDestOwner == eDestPlayer && kConnection.m_eDomain == DOMAIN_SEA)
+			++iCount;
+	}
+	return iCount;
+}
+
 int CvGameTrade::CountNumPlayerConnectionsToPlayer (PlayerTypes eFirstPlayer, PlayerTypes eSecondPlayer)
 {
 	int iCount = 0;
@@ -840,6 +874,9 @@ bool CvGameTrade::EmptyTradeRoute(int iIndex)
 	kTradeConnection.m_iOriginX = -1;
 	kTradeConnection.m_iOriginY = -1;
 	kTradeConnection.m_eOriginOwner = NO_PLAYER;
+	bool bRemoveCarthageBonus = eDestPlayer >= MAX_MAJOR_CIVS && kTradeConnection.m_eDomain == DOMAIN_SEA &&
+		GET_PLAYER(eOriginPlayer).GetPlayerTraits()->IsCityStateAllyBonusOnSeaTrade() &&
+		!GET_PLAYER(eDestPlayer).GetMinorCivAI()->IsAllies(eOriginPlayer);
 	kTradeConnection.m_eDomain = NO_DOMAIN;
 	kTradeConnection.m_eConnectionType = NUM_TRADE_CONNECTION_TYPES;
 	kTradeConnection.m_iTradeUnitLocationIndex = -1;
@@ -847,6 +884,7 @@ bool CvGameTrade::EmptyTradeRoute(int iIndex)
 	kTradeConnection.m_iCircuitsCompleted = 0;
 	kTradeConnection.m_iCircuitsToComplete = 0;
 	kTradeConnection.m_iTurnRouteComplete = 0;
+
 	kTradeConnection.m_aPlotList.clear();
 	kTradeConnection.m_unitID = -1;
 
@@ -854,6 +892,11 @@ bool CvGameTrade::EmptyTradeRoute(int iIndex)
 	{
 		kTradeConnection.m_aiOriginYields[ui] = 0;
 		kTradeConnection.m_aiDestYields[ui] = 0;
+	}
+
+	if (bRemoveCarthageBonus && !HasSeaTradeRouteToPlayer(eOriginPlayer, eDestPlayer))
+	{
+		GET_PLAYER(eDestPlayer).GetMinorCivAI()->DoCarthageSeaTradeBonus(eOriginPlayer, false);
 	}
 
 	GET_PLAYER(eOriginPlayer).GetTrade()->UpdateTradeConnectionValues();

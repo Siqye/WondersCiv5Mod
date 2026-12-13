@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<Language_RU_RU>
+		<Update>
+			<Where Tag="TXT_KEY_TRAIT_PHOENICIAN_HERITAGE" />
+			<Set Text="Морской торговый маршрут к городу-государству даёт Карфагену полный бонус союзника этого города-государства — в зависимости от его типа. Бонус действует, пока маршрут активен." />
+		</Update>
+	</Language_RU_RU>
+</GameData>
+

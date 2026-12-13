@@ -1,5 +1,5 @@
 /*	-------------------------------------------------------------------------------------------------------
-	© 1991-2012 Take-Two Interactive Software and its subsidiaries.  Developed by Firaxis Games.  
+	ï¿½ 1991-2012 Take-Two Interactive Software and its subsidiaries.  Developed by Firaxis Games.  
 	Sid Meier's Civilization V, Civ, Civilization, 2K Games, Firaxis Games, Take-Two Interactive Software 
 	and their respective logos are all trademarks of Take-Two interactive Software, Inc.  
 	All other marks and trademarks are the property of their respective owners.  
@@ -5749,6 +5749,39 @@ bool CvMinorCivAI::IsAllies(PlayerTypes ePlayer) const
 	return m_eAlly == ePlayer;
 }
 
+bool CvMinorCivAI::IsAlliesForBonus(PlayerTypes ePlayer) const
+{
+	if (IsAllies(ePlayer))
+		return true;
+
+	if (ePlayer < 0 || ePlayer >= MAX_MAJOR_CIVS || !GET_PLAYER(ePlayer).GetPlayerTraits()->IsCityStateAllyBonusOnSeaTrade())
+		return false;
+
+	return GC.getGame().GetGameTrade()->HasSeaTradeRouteToPlayer(ePlayer, GetPlayer()->GetID());
+}
+
+void CvMinorCivAI::DoCarthageSeaTradeBonus(PlayerTypes ePlayer, bool bAdd)
+{
+	if (ePlayer < 0 || ePlayer >= MAX_MAJOR_CIVS || IsAllies(ePlayer))
+		return;
+
+	if (GetTrait() == MINOR_CIV_TRAIT_MARITIME)
+	{
+		const int iSign = bAdd ? 1 : -1;
+		GET_PLAYER(ePlayer).ChangeCapitalYieldChange(YIELD_FOOD, iSign * GetAlliesCapitalFoodBonus(ePlayer));
+		GET_PLAYER(ePlayer).ChangeCityYieldChange(YIELD_FOOD, iSign * GetAlliesOtherCityFoodBonus(ePlayer));
+	}
+	else if (GetTrait() == MINOR_CIV_TRAIT_MERCANTILE)
+		GET_PLAYER(ePlayer).DoUpdateHappiness();
+	else if (GetTrait() == MINOR_CIV_TRAIT_MILITARISTIC && bAdd && GetUnitSpawnCounter(ePlayer) == -1)
+		DoSeedUnitSpawnCounter(ePlayer, true);
+
+	if (bAdd)
+		DoUpdateAlliesResourceBonus(ePlayer, NO_PLAYER);
+	else
+		DoUpdateAlliesResourceBonus(NO_PLAYER, ePlayer);
+}
+
 /// Is ePlayer Friends with this minor?
 bool CvMinorCivAI::IsFriends(PlayerTypes ePlayer)
 {
@@ -6823,7 +6856,7 @@ int CvMinorCivAI::GetCurrentCultureFlatBonus(PlayerTypes ePlayer)
 
 	int iAmount = 0;
 
-	if(IsAllies(ePlayer))
+	if(IsAlliesForBonus(ePlayer))
 		iAmount += GetCultureFlatAlliesBonus(ePlayer);
 
 	if(IsFriends(ePlayer))
@@ -6871,7 +6904,7 @@ int CvMinorCivAI::GetCurrentCulturePerBuildingBonus(PlayerTypes ePlayer)
 
 	int iAmount = 0;
 
-	if(IsAllies(ePlayer))
+	if(IsAlliesForBonus(ePlayer))
 		iAmount += GetCulturePerBuildingAlliesBonus(ePlayer);
 
 	if(IsFriends(ePlayer))
@@ -6964,7 +6997,7 @@ int CvMinorCivAI::GetCurrentHappinessFlatBonus(PlayerTypes ePlayer)
 		return 0;
 
 	int iAmount = 0;
-	if(IsAllies(ePlayer))
+	if(IsAlliesForBonus(ePlayer))
 		iAmount += GetHappinessFlatAlliesBonus(ePlayer);
 	if(IsFriends(ePlayer))
 		iAmount += GetHappinessFlatFriendshipBonus(ePlayer);
@@ -7067,7 +7100,7 @@ int CvMinorCivAI::GetCurrentHappinessPerLuxuryBonus(PlayerTypes ePlayer)
 		return 0;
 
 	int iAmount = 0;
-	if(IsAllies(ePlayer))
+	if(IsAlliesForBonus(ePlayer))
 		iAmount += GetHappinessPerLuxuryAlliesBonus(ePlayer);
 	if(IsFriends(ePlayer))
 		iAmount += GetHappinessPerLuxuryFriendshipBonus(ePlayer);
@@ -7192,7 +7225,7 @@ int CvMinorCivAI::GetCurrentFaithFlatBonus(PlayerTypes ePlayer)
 		return 0;
 
 	int iAmount = 0;
-	if(IsAllies(ePlayer))
+	if(IsAlliesForBonus(ePlayer))
 		iAmount += GetFaithFlatAlliesBonus(ePlayer);
 	if(IsFriends(ePlayer))
 		iAmount += GetFaithFlatFriendshipBonus(ePlayer);
@@ -7319,7 +7352,7 @@ int CvMinorCivAI::GetCurrentCapitalFoodBonus(PlayerTypes ePlayer)
 
 	int iAmount = 0;
 
-	if(IsAllies(ePlayer))
+	if(IsAlliesForBonus(ePlayer))
 	{
 		iAmount += GetAlliesCapitalFoodBonus(ePlayer);
 		iAmount += GetAlliesOtherCityFoodBonus(ePlayer);
@@ -7343,7 +7376,7 @@ int CvMinorCivAI::GetCurrentOtherCityFoodBonus(PlayerTypes ePlayer)
 
 	int iAmount = 0;
 
-	if(IsAllies(ePlayer))
+	if(IsAlliesForBonus(ePlayer))
 		iAmount += GetAlliesOtherCityFoodBonus(ePlayer);
 
 	if(IsFriends(ePlayer))
@@ -7419,7 +7452,7 @@ bool CvMinorCivAI::IsUnitSpawningAllowed(PlayerTypes ePlayer)
 		return false;
 
 	// Must be Friends
-	if(!IsFriends(ePlayer))
+	if(!IsFriends(ePlayer) && !IsAlliesForBonus(ePlayer))
 		return false;
 
 	// We must be alive
@@ -7588,7 +7621,7 @@ void CvMinorCivAI::DoUnitSpawnTurn()
 int CvMinorCivAI::GetSpawnBaseTurns(PlayerTypes ePlayer)
 {
 	// Not friends
-	if(!IsFriends(ePlayer))
+	if(!IsFriends(ePlayer) && !IsAlliesForBonus(ePlayer))
 		return 0;
 
 	// This guy isn't militaristic
@@ -7598,7 +7631,7 @@ int CvMinorCivAI::GetSpawnBaseTurns(PlayerTypes ePlayer)
 	int iNumTurns = /*19*/ GC.getFRIENDS_BASE_TURNS_UNIT_SPAWN() * 100;
 
 	// If relations are at allied level then reduce spawn counter
-	if(IsAllies(ePlayer))
+	if(IsAlliesForBonus(ePlayer))
 		iNumTurns += /*-3*/ (GC.getALLIES_EXTRA_TURNS_UNIT_SPAWN() * 100);
 
 	// Modify for Game Speed
@@ -7624,7 +7657,7 @@ int CvMinorCivAI::GetSpawnBaseTurns(PlayerTypes ePlayer)
 int CvMinorCivAI::GetCurrentSpawnEstimate(PlayerTypes ePlayer)
 {
 	// Not friends
-	if(!IsFriends(ePlayer))
+	if(!IsFriends(ePlayer) && !IsAlliesForBonus(ePlayer))
 		return 0;
 
 	// This guy isn't militaristic
