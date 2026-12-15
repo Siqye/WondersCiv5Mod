@@ -720,6 +720,9 @@ ReligionTypes CvGameReligions::GetReligionToFound(PlayerTypes ePlayer)
 /// Tell the game a new pantheon has been created
 void CvGameReligions::FoundPantheon(PlayerTypes ePlayer, BeliefTypes eBelief)
 {
+	if(ePlayer == NO_PLAYER || HasCreatedReligion(ePlayer))
+		return;
+
 	CvGame& kGame = GC.getGame();
 	CvPlayer& kPlayer = GET_PLAYER(ePlayer);
 
@@ -969,6 +972,18 @@ CvGameReligions::FOUNDING_RESULT CvGameReligions::CanFoundReligion(PlayerTypes e
 		return FOUNDING_PLAYER_ALREADY_CREATED_RELIGION;
 
 	CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+
+	// A pantheon must have been founded before the religion to retain it.
+	if(!HasCreatedPantheon(ePlayer))
+	{
+		const BeliefTypes aBeliefs[4] = { eBelief1, eBelief2, eBelief3, eBelief4 };
+		for(int i = 0; i < 4; ++i)
+		{
+			CvBeliefEntry* pBelief = aBeliefs[i] != NO_BELIEF ? GC.GetGameBeliefs()->GetEntry((int)aBeliefs[i]) : NULL;
+			if(pBelief && pBelief->IsPantheonBelief())
+				return FOUNDING_BELIEF_IN_USE;
+		}
+	}
 
 	CvReligion kReligion(eReligion, ePlayer, pkHolyCity, false);
 
@@ -4343,7 +4358,7 @@ BeliefTypes CvReligionAI::ChooseBonusBelief(int iExcludeBelief1, int iExcludeBel
 	{
 		const BeliefTypes eBelief = (*it);
 		CvBeliefEntry* pEntry = m_pBeliefs->GetEntry(eBelief);
-		if(pEntry)
+		if(pEntry && (!pEntry->IsPantheonBelief() || (m_pPlayer && m_pPlayer->GetReligions()->HasCreatedPantheon())))
 		{
 			if (pEntry->GetID() != iExcludeBelief1 && pEntry->GetID() != iExcludeBelief2 && pEntry->GetID() != iExcludeBelief3)
 			{

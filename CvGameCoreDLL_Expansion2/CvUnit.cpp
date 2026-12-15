@@ -6855,15 +6855,8 @@ bool CvUnit::DoFoundReligion()
 				if(eReligion != NO_RELIGION)
 				{
 					// Pick beliefs for this religion
-					BeliefTypes eBeliefs[4];
-					eBeliefs[2] = NO_BELIEF;
-					eBeliefs[3] = NO_BELIEF;
+					BeliefTypes eBeliefs[4] = { NO_BELIEF, NO_BELIEF, NO_BELIEF, NO_BELIEF };
 					int iIndex = 0;
-					if(!kOwner.GetReligions()->HasCreatedPantheon())
-					{
-						eBeliefs[iIndex] = kOwner.GetReligionAI()->ChoosePantheonBelief();
-						iIndex++;
-					}
 					eBeliefs[iIndex] = kOwner.GetReligionAI()->ChooseFollowerBelief();
 					iIndex++;
 					eBeliefs[iIndex] = kOwner.GetReligionAI()->ChooseFounderBelief();
